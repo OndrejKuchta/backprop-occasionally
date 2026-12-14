@@ -1,0 +1,95 @@
+panel,exp,d,layers,cuts,variant,x_tokens,gap,seed,matched,status
+A,CX58,160,48,11,rep16,5,+0.0519,100,y,done
+A,CX58,160,48,16,rep16,5,+0.0592,100,y,done
+A,CX58,160,48,24,rep16,5,+0.0690,100,y,done
+A,CX58,160,48,32,rep16,5,+0.0721,100,y,done
+A,CX58,160,48,47,rep16,5,+0.0738,100,y,done
+A,CX58,160,48,11,rep16,5,+0.0551,101,y,done
+A,CX58,160,48,47,rep16,5,+0.0767,101,y,done
+A,CX58,160,48,47,oracle (exact wish),5,+0.0032,100,y,done
+A,CX58,160,48,11,rep16,20,+0.0599,100,y,done
+A,CX58,160,48,47,rep16,20,+0.0945,100,y,done
+A,CX54 combo,160,12,11,anchors,5,+0.0645,100,y,done
+A,CX55/CX54 combo,160,12,3,anchors,5,+0.0420,100,y,done
+A,CX54 combo,160,12,11,rep16,5,+0.0334,100,y,done
+A,CX54 combo,160,12,3,rep16,5,+0.0211,100,y,done
+A,CX85,160,5,4,anchors,20,+0.0472,100,n,done
+A,CX85,160,12,11,anchors,20,+0.0630,100,n,done
+A,CX85,160,5,4,rep16,20,+0.0239,100,n,done
+A,CX85,160,12,11,rep16,20,+0.0550,100,n,done
+A,CX85,160,5,4,anchors,20,+0.0486,101,n,done
+A,CX85,160,12,11,anchors,20,+0.0595,101,n,done
+A,CX85,160,5,4,rep16,20,+0.0291,101,n,done
+A,CX85,160,12,11,rep16,20,+0.0509,101,n,done
+A,CX69,256,12,11,rr3+FD,5,+0.0489,100,y,done
+A,CX91,256,24,23,rr3+FD,5,+0.0736,100,y,done
+A,CX91,256,48,47,rr3+FD,5,+0.0868,100,y,done
+A,CX54 Stage C,768,12,2,rep16,1,+0.0713,100,n,interim
+A,CX54 Stage C,768,12,2,rep16,2,+0.0590,100,n,interim
+B,CX64,96,12,11,anchors,5,+0.0517,100,y,done
+B,CX64,160,12,11,anchors,5,+0.0646,100,y,done
+B,CX64,256,12,11,anchors,5,+0.0657,100,y,done
+B,CX64,96,12,11,rep16,5,+0.0341,100,y,done
+B,CX64,160,12,11,rep16,5,+0.0336,100,y,done
+B,CX64,256,12,11,rep16,5,+0.0507,100,y,done
+B,CX64,96,12,11,rr3+FD,5,+0.0377,100,y,done
+B,CX64,160,12,11,rr3+FD,5,+0.0426,100,y,done
+B,CX64,256,12,11,rr3+FD,5,+0.0503,100,y,done
+B,CX62,320,12,11,anchors,5,+0.0706,100,y,done
+B,CX62,320,12,11,rep16,5,+0.0642,100,y,done
+B,CX61,192,12,11,anchors,20,+0.1073,100,y,done
+B,CX61,256,12,11,anchors,20,+0.1056,100,y,done
+B,CX61,384,12,11,anchors,20,+0.0925,100,y,done
+B,CX61,192,12,11,rep16,20,+0.0700,100,y,done
+B,CX61,256,12,11,rep16,20,+0.0635,100,y,done
+B,CX61,384,12,11,rep16,14,+0.0753,100,y,interim
+B,CX61,512,12,11,anchors,20,,100,y,pending
+B,CX54 Stage B,768,12,11,anchors,20,+0.1243,100,n,done
+B,CX54 Stage D,768,12,11,rr3,5,+0.1252,100,n,done
+B,CX93,256,12,11,anchors,2,+0.0791,100,n,done
+B,CX93,256,12,11,rr3,2,+0.0603,100,n,done
+B,CX93,512,12,11,anchors,2,+0.1297,100,n,done
+B,CX86b,320,12,11,anchors,1,+0.0586,100,y,interim
+B,CX86b,320,12,11,anchors,1,+0.0601,101,y,interim
+B,CX86b,320,12,11,anchors+E2a hop,1,+0.0488,100,n,interim
+B,CX86b,320,12,11,anchors+E2a hop,1,+0.0494,101,n,interim
+B,CX38,160,?,?,decoder (TinyStories),5,+0.0544,3s,n,done
+B,CX38,320,?,?,decoder (TinyStories),5,+0.0541,3s,n,done
+B,CX38,640,?,?,decoder (TinyStories),5,+0.0405,1s,n,done
+C,CX60,160,12,11,anchors,5,+0.0454,100,n,done
+C,CX60,160,12,11,anchors,20,+0.0480,100,n,done
+C,CX60,160,12,11,anchors,100,+0.0527,100,y,done
+C,CX60,160,12,11,anchors,200,+0.0714,100,y,done
+C,CX60,160,12,11,rep16,5,+0.0249,100,n,done
+C,CX60,160,12,11,rep16,20,+0.0366,100,n,done
+C,CX60,160,12,11,rep16,100,+0.0433,100,y,done
+C,CX60,160,12,11,rep16,120,+0.0433,100,y,done
+C,CX60,160,12,11,rep16,200,+0.0678,100,y,done
+C,CX62,160,12,11,rep16,20,+0.0550,100,y,done
+C,CX62,160,12,11,anchors,20,+0.0630,100,y,done
+C,CX92,160,12,11,rr3+FD,5,+0.0301,100,y,interim
+C,CX92,160,12,11,rr3+FD,10,+0.0318,100,y,interim
+C,CX92,160,12,11,rr3+FD,20,+0.0408,100,y,interim
+A,CX96,160,12,11,anchors,20,+0.0632,100,y,done
+A,CX96,160,12,11,rep16,20,+0.0523,100,y,done
+A,CX96,160,12,3,anchors,20,+0.0463,100,y,done
+A,CX96,160,12,3,rep16,20,+0.0384,100,y,done
+A,CX96,160,12,2,anchors,20,+0.0437,100,y,done
+A,CX96,160,12,2,rep16,20,+0.0226,100,y,done
+A,CX96,160,12,1,anchors,16,+0.1447,100,y,killed
+A,CX96,160,12,1,rep16,20,+0.0140,100,y,done
+B,CX93,512,12,11,rr3,2,+0.1158,100,n,done
+B,CX93,512,12,11,rr3 plr5e4,2,+0.1182,100,n,done
+B,CX93,256,12,11,rr3 plr5e4,2,+0.0674,100,n,done
+A,CX96,160,12,5,anchors,20,+0.0511,100,y,done
+A,CX96,160,12,5,rep16,20,+0.0403,100,y,done
+A,CX96,160,24,7,anchors,20,+0.0451,100,y,done
+A,CX96,160,24,7,rep16,20,+0.0427,100,y,done
+A,CX96,160,24,3,anchors,20,+0.0809,100,y,done
+A,CX96,160,24,3,rep16,20,+0.2448,100,y,done
+B,CX93b,256,12,11,anchors,8,+0.0895,100,y,done
+B,CX93b,256,12,11,rr3,8,+0.0897,100,y,done
+B,CX93b,512,12,11,rr3,2,+0.1320,100,y,done
+B,CX93b,512,12,11,rr3 rfdfix,2,+0.1140,100,y,done
+B,CX93b,512,12,11,anchors,2,+0.1234,100,y,done
+B,CX93b,256,12,11,rr3 rfdfix,8,+0.0738,100,y,done

@@ -1,0 +1,485 @@
+[
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 1576,
+    "tokens": 3227648,
+    "bits_per_byte": 1.9923571880608761
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 3153,
+    "tokens": 6457344,
+    "bits_per_byte": 1.9407022404971894
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 7883,
+    "tokens": 16144384,
+    "bits_per_byte": 1.896255772416
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 15766,
+    "tokens": 32288768,
+    "bits_per_byte": 1.8807235378777982
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 31533,
+    "tokens": 64579584,
+    "bits_per_byte": 1.867823714232711
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 47299,
+    "tokens": 96868352,
+    "bits_per_byte": 1.8612587923594563
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 63066,
+    "tokens": 129159168,
+    "bits_per_byte": 1.856810633556461
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 78833,
+    "tokens": 161449984,
+    "bits_per_byte": 1.8488848248944378
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 94599,
+    "tokens": 193738752,
+    "bits_per_byte": 1.8480345220941585
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 110366,
+    "tokens": 226029568,
+    "bits_per_byte": 1.8388762126680356
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 126132,
+    "tokens": 258318336,
+    "bits_per_byte": 1.8308134071487783
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 141899,
+    "tokens": 290609152,
+    "bits_per_byte": 1.8275722222782402
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 157666,
+    "tokens": 322899968,
+    "bits_per_byte": 1.8195577870896646
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 173432,
+    "tokens": 355188736,
+    "bits_per_byte": 1.8124325298445365
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 189199,
+    "tokens": 387479552,
+    "bits_per_byte": 1.7992614886131713
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 204965,
+    "tokens": 419768320,
+    "bits_per_byte": 1.7843363817161941
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 220732,
+    "tokens": 452059136,
+    "bits_per_byte": 1.7787370748351272
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 236499,
+    "tokens": 484349952,
+    "bits_per_byte": 1.7638572895775586
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 252265,
+    "tokens": 516638720,
+    "bits_per_byte": 1.7528178948014272
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 268032,
+    "tokens": 548929536,
+    "bits_per_byte": 1.7454996246558767
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 283798,
+    "tokens": 581218304,
+    "bits_per_byte": 1.7355643131253817
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 299565,
+    "tokens": 613509120,
+    "bits_per_byte": 1.7301708453948934
+  },
+  {
+    "method": "bp",
+    "seed": 100,
+    "step": 315332,
+    "tokens": 645799936,
+    "bits_per_byte": 1.7266542043024322
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 1576,
+    "tokens": 3227648,
+    "bits_per_byte": 2.0274212020845868
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 3153,
+    "tokens": 6457344,
+    "bits_per_byte": 1.9883346540994074
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 7883,
+    "tokens": 16144384,
+    "bits_per_byte": 1.9416104514970343
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 15766,
+    "tokens": 32288768,
+    "bits_per_byte": 1.9225724989258282
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 31533,
+    "tokens": 64579584,
+    "bits_per_byte": 1.9158301482165865
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 47299,
+    "tokens": 96868352,
+    "bits_per_byte": 1.9072301837698418
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 63066,
+    "tokens": 129159168,
+    "bits_per_byte": 1.895790929524417
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 78833,
+    "tokens": 161449984,
+    "bits_per_byte": 1.8987572189311572
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 94599,
+    "tokens": 193738752,
+    "bits_per_byte": 1.8935053225507292
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 110366,
+    "tokens": 226029568,
+    "bits_per_byte": 1.8873900385029394
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 126132,
+    "tokens": 258318336,
+    "bits_per_byte": 1.8832267965504959
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 141899,
+    "tokens": 290609152,
+    "bits_per_byte": 1.8797532064025126
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 157666,
+    "tokens": 322899968,
+    "bits_per_byte": 1.8722580127009794
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 173432,
+    "tokens": 355188736,
+    "bits_per_byte": 1.8686588070627281
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 189199,
+    "tokens": 387479552,
+    "bits_per_byte": 1.8575203644557388
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 204965,
+    "tokens": 419768320,
+    "bits_per_byte": 1.8449134102657971
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 220732,
+    "tokens": 452059136,
+    "bits_per_byte": 1.8391825604711287
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 236499,
+    "tokens": 484349952,
+    "bits_per_byte": 1.8283421193518923
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 252265,
+    "tokens": 516638720,
+    "bits_per_byte": 1.817221788435396
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 268032,
+    "tokens": 548929536,
+    "bits_per_byte": 1.8088590112654819
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 283798,
+    "tokens": 581218304,
+    "bits_per_byte": 1.807607565566308
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 299565,
+    "tokens": 613509120,
+    "bits_per_byte": 1.7988667489927543
+  },
+  {
+    "method": "anc",
+    "seed": 100,
+    "step": 315332,
+    "tokens": 645799936,
+    "bits_per_byte": 1.798056217567814
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 1576,
+    "tokens": 3227648,
+    "bits_per_byte": 2.0163405117407347
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 3153,
+    "tokens": 6457344,
+    "bits_per_byte": 1.962387743741222
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 7883,
+    "tokens": 16144384,
+    "bits_per_byte": 1.921191944990271
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 15766,
+    "tokens": 32288768,
+    "bits_per_byte": 1.9107706489601004
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 31533,
+    "tokens": 64579584,
+    "bits_per_byte": 1.9043910074561006
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 47299,
+    "tokens": 96868352,
+    "bits_per_byte": 1.8984484877144674
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 63066,
+    "tokens": 129159168,
+    "bits_per_byte": 1.8907881163396851
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 78833,
+    "tokens": 161449984,
+    "bits_per_byte": 1.889554295518164
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 94599,
+    "tokens": 193738752,
+    "bits_per_byte": 1.8851940283865125
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 110366,
+    "tokens": 226029568,
+    "bits_per_byte": 1.876111141617759
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 126132,
+    "tokens": 258318336,
+    "bits_per_byte": 1.8730418127141026
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 141899,
+    "tokens": 290609152,
+    "bits_per_byte": 1.872004871939801
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 157666,
+    "tokens": 322899968,
+    "bits_per_byte": 1.8628517519400862
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 173432,
+    "tokens": 355188736,
+    "bits_per_byte": 1.8534700695955166
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 189199,
+    "tokens": 387479552,
+    "bits_per_byte": 1.8425343942297805
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 204965,
+    "tokens": 419768320,
+    "bits_per_byte": 1.8363852200237607
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 220732,
+    "tokens": 452059136,
+    "bits_per_byte": 1.8290968703623989
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 236499,
+    "tokens": 484349952,
+    "bits_per_byte": 1.8216689302416949
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 252265,
+    "tokens": 516638720,
+    "bits_per_byte": 1.8086277579252994
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 268032,
+    "tokens": 548929536,
+    "bits_per_byte": 1.8008053272227005
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 283798,
+    "tokens": 581218304,
+    "bits_per_byte": 1.7969103350836246
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 299565,
+    "tokens": 613509120,
+    "bits_per_byte": 1.791458033419914
+  },
+  {
+    "method": "rep16",
+    "seed": 100,
+    "step": 315332,
+    "tokens": 645799936,
+    "bits_per_byte": 1.7944823204502058
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "AF-124M": [
+    {
+      "url": "https://huggingface.co/xkucht04/backprop-occasionally/resolve/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18/AF-124M/100x/af124m100h_avg_p0_100x.pt",
+      "bytes": 77887113,
+      "sha256": "6a5be0aefd1e2eee00f545ebfe438cdfaac0a39fd1af988c23375e6a3dc0491e"
+    },
+    {
+      "url": "https://huggingface.co/xkucht04/backprop-occasionally/resolve/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18/AF-124M/100x/af124m100h_avg_p1_100x.pt",
+      "bytes": 77887113,
+      "sha256": "413438b3e654e9fdd098248a7dc79b2c07b26d512c78bef9a8514af50e2e2651"
+    },
+    {
+      "url": "https://huggingface.co/xkucht04/backprop-occasionally/resolve/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18/AF-124M/100x/af124m100h_avg_p2_100x.pt",
+      "bytes": 77887113,
+      "sha256": "af2581faa340c389b5d3add8bd58c68515d2b14bfa1179dd646e5a4c121ee2da"
+    },
+    {
+      "url": "https://huggingface.co/xkucht04/backprop-occasionally/resolve/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18/AF-124M/100x/af124m100h_avg_p3_100x.pt",
+      "bytes": 232280353,
+      "sha256": "1e3bb55f2478bfe83e3913e5e70fda99cc8f3a0eb54d995076af02b3e6673bd5"
+    }
+  ],
+  "BP-124M": [
+    {
+      "url": "https://huggingface.co/xkucht04/backprop-occasionally/resolve/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18/Backprop-124M/100x/af124c100_out_snap1.00.pt",
+      "bytes": 620328564,
+      "sha256": "ff413c46be571d42211d2c0ced1cf065c57555846c943e18df5efc8cf6b6931f"
+    }
+  ],
+  "AF-3B": [
+    {
+      "url": "https://huggingface.co/xkucht04/AF-3B-research-checkpoints/resolve/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400/stage-0.pt",
+      "bytes": 2803115559,
+      "sha256": "945e81b67bb93ca477f2b651df3f54eebf2f8e41546051226d55aaec2718448e"
+    },
+    {
+      "url": "https://huggingface.co/xkucht04/AF-3B-research-checkpoints/resolve/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400/stage-1.pt",
+      "bytes": 3270301451,
+      "sha256": "974baa1cab428b425d53dcdebe269036fdffed182e831a918cd63a47696f243e"
+    },
+    {
+      "url": "https://huggingface.co/xkucht04/AF-3B-research-checkpoints/resolve/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400/stage-2.pt",
+      "bytes": 3270301451,
+      "sha256": "6543ff10c438c2ef2a85fb57f30d94e4c2e6fd7b5be26c5f6b5f4b7d3fa30f3b"
+    },
+    {
+      "url": "https://huggingface.co/xkucht04/AF-3B-research-checkpoints/resolve/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400/stage-3.pt",
+      "bytes": 3266293971,
+      "sha256": "4977400a4aec943c0a0975c945609a349590726dd47f57702fecbadc0eccbec1"
+    }
+  ]
+}

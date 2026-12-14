@@ -1,0 +1,310 @@
+[
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 1188,
+    "tokens": 19464192,
+    "bits_per_byte": 1.9291805830063096
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 2376,
+    "tokens": 38928384,
+    "bits_per_byte": 1.7494623250818093
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 3564,
+    "tokens": 58392576,
+    "bits_per_byte": 1.663039937799866
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 4753,
+    "tokens": 77873152,
+    "bits_per_byte": 1.6147799213754146
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 5941,
+    "tokens": 97337344,
+    "bits_per_byte": 1.5697668355616547
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 7129,
+    "tokens": 116801536,
+    "bits_per_byte": 1.5296018542258256
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 8318,
+    "tokens": 136282112,
+    "bits_per_byte": 1.5080692960360946
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 10,
+    "step": 9506,
+    "tokens": 155746304,
+    "bits_per_byte": 1.4932185148009542
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 1188,
+    "tokens": 19464192,
+    "bits_per_byte": 1.9454320486120733
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 2376,
+    "tokens": 38928384,
+    "bits_per_byte": 1.764514264692723
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 3564,
+    "tokens": 58392576,
+    "bits_per_byte": 1.670077663751548
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 4753,
+    "tokens": 77873152,
+    "bits_per_byte": 1.6153870741503737
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 5941,
+    "tokens": 97337344,
+    "bits_per_byte": 1.5735088339115055
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 7129,
+    "tokens": 116801536,
+    "bits_per_byte": 1.5318962702667418
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 8318,
+    "tokens": 136282112,
+    "bits_per_byte": 1.5106829091184313
+  },
+  {
+    "seed": 100,
+    "anchor_interval": 40,
+    "step": 9506,
+    "tokens": 155746304,
+    "bits_per_byte": 1.4931367323127507
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 1188,
+    "tokens": 19464192,
+    "bits_per_byte": 1.951399357648188
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 2376,
+    "tokens": 38928384,
+    "bits_per_byte": 1.7182683872378697
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 3564,
+    "tokens": 58392576,
+    "bits_per_byte": 1.6380802157598167
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 4753,
+    "tokens": 77873152,
+    "bits_per_byte": 1.594474127634781
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 5941,
+    "tokens": 97337344,
+    "bits_per_byte": 1.5471399974319227
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 7129,
+    "tokens": 116801536,
+    "bits_per_byte": 1.5167731161364628
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 8318,
+    "tokens": 136282112,
+    "bits_per_byte": 1.4985071704932675
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 9506,
+    "tokens": 155746304,
+    "bits_per_byte": 1.4810038063213564
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 10694,
+    "tokens": 175210496,
+    "bits_per_byte": 1.471377653664164
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 11882,
+    "tokens": 194674688,
+    "bits_per_byte": 1.4660011786366187
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 13071,
+    "tokens": 214155264,
+    "bits_per_byte": 1.4549208898961188
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 14259,
+    "tokens": 233619456,
+    "bits_per_byte": 1.45348973378496
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 10,
+    "step": 15447,
+    "tokens": 253083648,
+    "bits_per_byte": 1.448398176757375
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 1188,
+    "tokens": 19464192,
+    "bits_per_byte": 1.9492391767422377
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 2376,
+    "tokens": 38928384,
+    "bits_per_byte": 1.77286433714328
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 3564,
+    "tokens": 58392576,
+    "bits_per_byte": 1.6801464845271867
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 4753,
+    "tokens": 77873152,
+    "bits_per_byte": 1.6270130654488386
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 5941,
+    "tokens": 97337344,
+    "bits_per_byte": 1.5706478297161324
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 7129,
+    "tokens": 116801536,
+    "bits_per_byte": 1.5339401366198897
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 8318,
+    "tokens": 136282112,
+    "bits_per_byte": 1.5104200921762052
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 9506,
+    "tokens": 155746304,
+    "bits_per_byte": 1.4929967302118878
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 10694,
+    "tokens": 175210496,
+    "bits_per_byte": 1.477277695862938
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 11882,
+    "tokens": 194674688,
+    "bits_per_byte": 1.4699541181317788
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 13071,
+    "tokens": 214155264,
+    "bits_per_byte": 1.4582291427563172
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 14259,
+    "tokens": 233619456,
+    "bits_per_byte": 1.4560808176931865
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 15447,
+    "tokens": 253083648,
+    "bits_per_byte": 1.4487694074478226
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 16636,
+    "tokens": 272564224,
+    "bits_per_byte": 1.4442428494024155
+  },
+  {
+    "seed": 101,
+    "anchor_interval": 40,
+    "step": 17824,
+    "tokens": 292028416,
+    "bits_per_byte": 1.4398839339752343
+  }
+]

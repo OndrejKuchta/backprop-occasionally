@@ -1,0 +1,5 @@
+placement,gpu,copies,K,H,first_step,last_step,tokens_per_step,timing_basis,seconds,seconds_per_step,tokens_per_second
+four European countries,RTX PRO 6000,4,10,50,1,150,32768,longest worker,433.47,2.8898,11339
+Romania,RTX 4090,8,10,50,25701,32000,65536,median worker timestamps,11518.78,1.82838,35844
+Europe and US,RTX 4090,8,40,200,211,390,65536,longest worker before sync,439.0,2.43889,26871
+Romania with streaming and lookahead,RTX 4090,8,40,200,211,390,65536,longest worker before sync,170.2,0.94556,69310

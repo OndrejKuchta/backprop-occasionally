@@ -1,0 +1,8 @@
+{
+  "wire": "bf16",
+  "wire_act": "bf16",
+  "wire_bw": "bf16",
+  "wire_rows": "fp32",
+  "wire_embg": "fp32",
+  "elag": 0
+}

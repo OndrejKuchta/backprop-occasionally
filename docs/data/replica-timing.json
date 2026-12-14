@@ -1,0 +1,38 @@
+[
+  {
+    "run": "r4matched",
+    "steps": 210,
+    "H": 50,
+    "replicas": 4,
+    "stages": 2,
+    "layout": "Romania\u2013Illinois",
+    "wall_s": 109.63,
+    "tokens_per_sec": 125536.4,
+    "GPU_mean": 39.0,
+    "loss": 7.086446
+  },
+  {
+    "run": "r4h100",
+    "steps": 210,
+    "H": 100,
+    "replicas": 4,
+    "stages": 2,
+    "layout": "Romania\u2013Illinois",
+    "wall_s": 81.8,
+    "tokens_per_sec": 168246.5,
+    "GPU_mean": 53.9,
+    "loss": 7.270003
+  },
+  {
+    "run": "r4h200",
+    "steps": 410,
+    "H": 200,
+    "replicas": 4,
+    "stages": 2,
+    "layout": "Romania\u2013Illinois",
+    "wall_s": 132.49,
+    "tokens_per_sec": 202805.9,
+    "GPU_mean": 63.4,
+    "loss": 6.262604
+  }
+]

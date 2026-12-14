@@ -1,0 +1,65 @@
+{
+  "snapshot_cet": "2026-12-10 21:59:46",
+  "finished": {
+    "af": false,
+    "bp": false
+  },
+  "matched": [
+    {
+      "targets": 78643200,
+      "af_seconds": 276.7,
+      "bp_estimated_seconds": 491.7,
+      "af_validation_bpb": null,
+      "bp_validation_bpb": 1.599274
+    },
+    {
+      "targets": 386662400,
+      "af_seconds": 1327.6,
+      "bp_estimated_seconds": 2357.2,
+      "af_validation_bpb": null,
+      "bp_validation_bpb": 1.340716
+    },
+    {
+      "targets": 779878400,
+      "af_seconds": 3935.3,
+      "bp_estimated_seconds": 4768.5,
+      "af_validation_bpb": null,
+      "bp_validation_bpb": 1.295192
+    },
+    {
+      "targets": 1559756800,
+      "af_seconds": 6591.6,
+      "bp_estimated_seconds": 9543.3,
+      "af_validation_bpb": null,
+      "bp_validation_bpb": 1.276785
+    },
+    {
+      "targets": 2333081600,
+      "af_seconds": 9220.4,
+      "bp_estimated_seconds": 14265.6,
+      "af_validation_bpb": null,
+      "bp_validation_bpb": 1.261647
+    }
+  ],
+  "median_ping_ms": 0.1905,
+  "utilization": {
+    "seconds": 130.0,
+    "fleet_util_mean_pct": 38.9,
+    "fleet_util_mean_between_boundaries_pct": 55.5,
+    "fleet_util_mean_in_boundary_stall_pct": 5.2
+  },
+  "costs_usd": {
+    "af_projected_total_at_finish_usd": 410.26,
+    "af_projected_run_only_usd": 218.51,
+    "af_prelaunch_holding_and_earlier_aborted_launches_usd": 145.88,
+    "bp_projected_total_usd": 120.08,
+    "af_pods_total_so_far_usd": 259.11,
+    "bp_pod_so_far_usd": 74.51
+  },
+  "recovery_seconds": 1265.0,
+  "estimated_flops_per_token": {
+    "af": 1481098752,
+    "bp": 811971072
+  },
+  "replay_flops_per_token": 388104192
+}
