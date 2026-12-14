@@ -1,8 +1,13 @@
 # Backprop, Occasionally.
 
-Can a neural network learn to predict its own feedback between backward passes?
+<!-- Enable after Pages is live: [Read the paper](https://ondrejkuchta.github.io/backprop-occasionally/) · [Download PDF](https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.pdf) · -->
+[Try it yourself](#try-it-in-50-steps) · [Training code](core/README.md#running) · [Results](experiments/README.md) · [Hugging Face weights](#models)
 
-With **Anticipated Feedback (AF)**, I split a Transformer into groups of layers. On every step, the last group sends a signal to all the earlier ones. Each has a small decoder that predicts the gradient its own layers need. Every ten steps, I run full backpropagation to teach the decoders. They keep practicing on those examples in between.
+**Anticipated Feedback (AF) lets different parts of a large model learn in parallel without waiting for full backpropagation on every step.** If a model is too big to train on one GPU, I can split it across several, even over the internet.
+
+The last layer shares a signal about the prediction error. A small neural network called a decoder turns that signal into feedback for each earlier group of layers. Every ten steps, I run full backpropagation to teach all the decoders at once.
+
+![The decoder combines its own layer output with the shared error signal. In a four-GPU split, three decoders receive the signal in parallel every step and exact feedback every tenth step.](docs/figures/feedback.svg)
 
 ## Try it in 50 steps
 
@@ -23,7 +28,7 @@ The demo runs on a CPU with generated text. Try adding `--anchor-every 40` or `-
 |---|---|
 | Understand the learning rule | [Single-file example](examples/AnticipatedFeedback.py) · [Walkthrough and FineWeb instructions](examples/README.md) |
 | Split the model across processes | [Network trainer](core/README.md#running) |
-| Train AF-124M or AF-3B on RunPod | [Full schedules and private cluster launcher](deploy/README.md) |
+| Train AF-124M or AF-3B on RunPod | [Training schedules and RunPod launcher](deploy/README.md) |
 | Check the results or redraw the figures | [Experiments and measurements](experiments/README.md) |
 | Score a checkpoint yourself | [Evaluation guide](core/README.md#evaluation) |
 
@@ -37,8 +42,6 @@ You can check the reported gaps without installing PyTorch. Run `python3 experim
 | AF-3B | 3.04B | 1.09142 | 0.98809 | [1× weights](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400) · [Training checkpoint](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/af/step-046400) |
 
 BPB means bits per byte on the FineWeb development split. Lower is better. Each row compares equal amounts of training text. The 3B runs used different hardware, replica counts and averaging schedules.
-
-The [portable trainer](core/README.md) runs locally and across GPUs. The [experiment notes](experiments/README.md) describe the original training runs.
 
 ## License
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 590" role="img" aria-labelledby="fbTitle fbDesc">
+<title id="fbTitle">How a decoder learns between backward passes</title><desc id="fbDesc">The toy decoder uses the layer output and the shared error signal. With four groups, three decoders get that signal every step and receive exact feedback every tenth step.</desc>
+<g transform="translate(20,0)"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#234fa2"/></marker></defs>
+<rect width="680" height="270" rx="12" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif">
+<rect x="18" y="18" width="290" height="68" rx="6" fill="#e2edff"/>
+<rect x="372" y="18" width="290" height="68" rx="6" fill="#e2edff"/>
+<text x="163" y="46" text-anchor="middle" font-size="20" fill="#234fa2" font-weight="650">From layer 2</text>
+<text x="163" y="70" text-anchor="middle" font-size="17" fill="#17243a" font-weight="500">What my layers produced</text>
+<text x="517" y="46" text-anchor="middle" font-size="20" fill="#234fa2" font-weight="650">From layer 4</text>
+<text x="517" y="70" text-anchor="middle" font-size="17" fill="#17243a" font-weight="500">How the prediction was off</text>
+<path d="M163 86V105H283V125" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M517 86V105H397V125" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="208" y="128" width="264" height="48" rx="6" fill="#234fa2"/>
+<text x="340" y="159" text-anchor="middle" font-size="20" fill="white" font-weight="650">Decoder at the split</text>
+<path d="M340 176V201" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="106" y="204" width="468" height="48" rx="6" fill="#dcefea"/>
+<text x="340" y="235" text-anchor="middle" font-size="20" fill="#11675e" font-weight="650">Estimated gradient at layer 2</text></g>
+</g>
+<g transform="translate(0,304)"><defs><marker id="fbf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#30445b"/></marker><marker id="fbb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#2454a6"/></marker><marker id="fba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#a34816"/></marker></defs>
+<rect width="720" height="282" rx="14" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="18" fill="#17243a">
+<text x="360" y="31" font-size="20" font-weight="650" fill="#2454a6">Every step · shared signal</text>
+<rect x="27" y="83" width="138" height="44" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="96" y="111" font-size="18" font-weight="650" fill="#2454a6">Decoder A</text>
+<path d="M96 55V80" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fbb)"/>
+<rect x="203" y="83" width="138" height="44" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="272" y="111" font-size="18" font-weight="650" fill="#2454a6">Decoder B</text>
+<path d="M272 55V80" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fbb)"/>
+<rect x="379" y="83" width="138" height="44" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="448" y="111" font-size="18" font-weight="650" fill="#2454a6">Decoder C</text>
+<path d="M448 55V80" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fbb)"/>
+<rect x="555" y="83" width="138" height="44" rx="9" fill="white" stroke="#86a8df" stroke-width="1.5"/>
+<text x="624" y="111" font-size="18" font-weight="650" fill="#2454a6">GPU D</text>
+<path d="M624 83V55H96" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M24 149H696" stroke="#cbd5e3"/>
+<text x="360" y="188" font-size="20" font-weight="650" fill="#a34816">Every 10th step · exact feedback too</text>
+<rect x="27" y="209" width="138" height="47" rx="9" fill="#fff1e6" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="96" y="239" font-size="18" font-weight="650" fill="#a34816">GPU A</text>
+<rect x="203" y="209" width="138" height="47" rx="9" fill="#fff1e6" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="272" y="239" font-size="18" font-weight="650" fill="#a34816">GPU B</text>
+<path d="M202 232h-33" fill="none" stroke="#a34816" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fba)"/>
+<rect x="379" y="209" width="138" height="47" rx="9" fill="#fff1e6" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="448" y="239" font-size="18" font-weight="650" fill="#a34816">GPU C</text>
+<path d="M378 232h-33" fill="none" stroke="#a34816" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fba)"/>
+<rect x="555" y="209" width="138" height="47" rx="9" fill="white" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="624" y="239" font-size="18" font-weight="650" fill="#a34816">GPU D</text>
+<path d="M554 232h-33" fill="none" stroke="#a34816" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fba)"/>
+</g></g></svg>
