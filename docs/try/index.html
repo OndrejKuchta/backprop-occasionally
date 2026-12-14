@@ -11,7 +11,10 @@ select{padding:8px 12px;border:1px solid #c1cbc8;border-radius:7px;font:inherit;
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #e5ebe8;padding:9px 6px}
 th{color:#52656c;font-size:13px}td:first-child,th:first-child{text-align:left}.wide{overflow:auto}.key{display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:6px}
 #legend{margin:18px 0 5px;font-size:14px}a{color:#17645d}
-@media(max-width:625px){main{padding:22px 12px}section{padding:14px 12px}.flex{gap:5px}}
+@media(max-width:625px){main{padding:22px 12px}section{padding:14px 12px}.flex{gap:5px}
+select{font-size:16px;min-height:44px;width:100%;margin:4px 0 8px}
+label{width:100%}main>p:first-child a{display:inline-flex;align-items:center;min-height:44px}
+.wide{overscroll-behavior-x:contain}}
 </style>
 <main><p><a href="https://github.com/OndrejKuchta/backprop-occasionally">← Repository guide</a> · <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/examples/README.md">Run the example</a></p><header>ANTICIPATED FEEDBACK &nbsp; / &nbsp; FINEWEB &nbsp; / &nbsp; SEED&nbsp;42</header>
 <h1>How does the gap to backprop change?</h1>
@@ -40,14 +43,14 @@ get('legend').innerHTML=lines.map(z=>'<span><i class="key" style="border-color:'
 const ys=lines.flatMap(z=>z.pts.map(p=>p[1])),maxX=group==='M2'?20000:41420;
 let lo=Math.min(...ys),hi=Math.max(...ys);if(m>=3)lo=Math.min(0,lo);
 let pad=Math.max((hi-lo)*.09,.0005);lo-=pad;hi+=pad;
-const width=Math.max(300,Math.round(get('plot').clientWidth)),right=width-24;
+const width=Math.max(250,Math.round(get('plot').clientWidth)),right=width-24;
 get('plot').setAttribute('viewBox','0 0 '+width+' 357');
 const X=x=>80+x/maxX*(right-80),Y=y=>297-270*(y-lo)/(hi-lo);
 let html='';
 const label=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" font-size="13" text-anchor="'+a+'" fill="#44565c">'+s+'</text>';
 for(let i=0;i<=5;i++){let y=lo+(hi-lo)*i/5;html+='<path d="M80 '+Y(y)+' H'+right+'" stroke="#e5ebe8"/>'+label(69,Y(y)+5,y.toFixed(3),'end')}
 if(m===3)html+='<path d="M80 '+Y(0)+' H'+right+'" stroke="#728183" stroke-dasharray="3 4"/>';
-for(let i=0;i<=maxX;i+=(width<540 && maxX>20000 ? 10000 : 5000))html+=label(X(i),321,i?i/1000+'k':'0');
+for(let i=0;i<=maxX;i+=(width<540 && (maxX>20000 || width<300) ? 10000 : 5000))html+=label(X(i),321,i?i/1000+'k':'0');
 html+=label((80+right)/2,350,'Training step')+label(80,14,m<4?'Nats per token':'Relative squared error','start');
 for(const z of lines){
  html+='<polyline fill="none" stroke="'+z.color+'" stroke-linejoin="round" stroke-width="'+(kind==='rows'?1.7:3)+'" stroke-dasharray="'+(z.dash?'7 4':'none')+'" points="'+z.pts.map(([x,y])=>[X(x),Y(y)].join(',')).join(' ')+'"/>';
