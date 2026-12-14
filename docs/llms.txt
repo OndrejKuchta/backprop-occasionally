@@ -1,0 +1,27 @@
+# Backprop, Occasionally: Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback
+
+> Ondrej Kuchta, 13 December 2026. Anticipated Feedback lets parts of a language model learn in parallel between full backward passes. Explore AF-124M and AF-3B results, code and weights.
+
+## Paper
+
+- [Full text in Markdown](https://ondrejkuchta.github.io/backprop-occasionally/README.md)
+- [Web version](https://ondrejkuchta.github.io/backprop-occasionally/)
+- [PDF](https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.pdf)
+- [BibTeX](https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.bib)
+
+## Evidence
+
+- [Decoder and replay](https://ondrejkuchta.github.io/backprop-occasionally/#decoder)
+- [Training across the internet](https://ondrejkuchta.github.io/backprop-occasionally/#network): The four-country test was separate from the full AF-3B training run.
+- [AF-124M results](https://ondrejkuchta.github.io/backprop-occasionally/#throughput)
+- [AF-3B results](https://ondrejkuchta.github.io/backprop-occasionally/#planned)
+- [Limitations](https://ondrejkuchta.github.io/backprop-occasionally/#limitations)
+- [FineWeb comparison data](https://ondrejkuchta.github.io/backprop-occasionally/try/results.csv)
+
+## Code and weights
+
+- [Training code and reproduction instructions](https://github.com/OndrejKuchta/backprop-occasionally)
+- [CPU example](https://github.com/OndrejKuchta/backprop-occasionally/blob/main/examples/AnticipatedFeedback.py)
+- [AF-124M weights](https://huggingface.co/xkucht04/backprop-occasionally/tree/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18)
+- [AF-3B weights](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400)
+- [AF-3B training checkpoint](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/af/step-046400)

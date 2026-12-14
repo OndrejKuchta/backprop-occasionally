@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Backprop, Occasionally: Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback</title>
+<meta name="author" content="Ondrej Kuchta">
+<meta name="description" content="Anticipated Feedback lets parts of a language model learn in parallel between full backward passes. Explore AF-124M and AF-3B results, code and weights.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Backprop, Occasionally: Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback">
+<meta property="og:description" content="Anticipated Feedback lets parts of a language model learn in parallel between full backward passes. Explore AF-124M and AF-3B results, code and weights.">
+<meta property="og:url" content="https://ondrejkuchta.github.io/backprop-occasionally/">
+<link rel="alternate" type="text/markdown" href="README.md" title="Paper in Markdown">
+<link rel="alternate" type="application/pdf" href="backprop-occasionally.pdf" title="Paper in PDF">
+<link rel="alternate" type="application/x-bibtex" href="backprop-occasionally.bib" title="BibTeX">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://ondrejkuchta.github.io/backprop-occasionally/#paper",
+  "url": "https://ondrejkuchta.github.io/backprop-occasionally/",
+  "headline": "Backprop, Occasionally: Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback",
+  "description": "Anticipated Feedback lets parts of a language model learn in parallel between full backward passes. Explore AF-124M and AF-3B results, code and weights.",
+  "author": {
+    "@type": "Person",
+    "name": "Ondrej Kuchta"
+  },
+  "datePublished": "2026-12-13",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Preprint",
+  "about": [
+    "Anticipated Feedback",
+    "Distributed training of language models",
+    "Backpropagation"
+  ],
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://ondrejkuchta.github.io/backprop-occasionally/README.md",
+      "encodingFormat": "text/markdown"
+    }
+  ],
+  "isBasedOn": {
+    "@type": "SoftwareSourceCode",
+    "name": "Anticipated Feedback",
+    "codeRepository": "https://github.com/OndrejKuchta/backprop-occasionally",
+    "programmingLanguage": "Python"
+  }
+}
+</script>
+<link rel="canonical" href="https://ondrejkuchta.github.io/backprop-occasionally/">
+<meta name="citation_title" content="Backprop, Occasionally: Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback">
+<meta name="citation_author" content="Kuchta, Ondrej">
+<meta name="citation_publication_date" content="2026/12/13">
+<meta name="citation_pdf_url" content="https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.pdf">
+<style>
+:root{color-scheme:light;--ink:#17243a;--blue:#234db0;--faint:#e8edf6;--muted:#4e6076}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;color:var(--ink);background:#fff;font:18px/1.62 Georgia,serif}nav,header,main,footer{width:min(92%,930px);margin:auto}nav,small,figcaption,table,.authors,footer{font-family:"Source Sans 3",system-ui,sans-serif}nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #708097;font-size:14px;gap:12px;flex-wrap:wrap}a{color:var(--blue);text-underline-offset:3px}nav a{text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}header{text-align:center;padding:clamp(35px,6vw,75px) 0 22px}h1{text-wrap:balance;font-size:clamp(36px,7.5vw,72px);font-weight:500;letter-spacing:-.043em;line-height:1.04;margin:0}.authors{font-size:16px;color:var(--ink)}.authors small{color:var(--muted)}section{max-width:690px;margin:42px auto}h2{font-size:31px;letter-spacing:-.035em;font-weight:500;line-height:1.2;margin:0 0 14px}p{margin:0 0 15px}.abstract{margin-top:19px}.abstract h2{text-align:center;font-size:23px;font-variant:small-caps;letter-spacing:.045em}.abstract p{font-size:19px}figure{margin:28px auto;max-width:830px}figure svg{width:100%;height:auto;display:block;background:#f3f6fc;border-radius:12px}figcaption,caption{font-size:14px;color:var(--muted);line-height:1.5;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid #d5deeb}th:last-child,td:last-child{text-align:right}caption{text-align:left}footer{border-top:1px solid #d5deeb;margin-top:55px;padding:17px 0 40px;color:var(--muted);font-size:14px}@media(max-width:550px){body{font-size:17px}.abstract p{font-size:18px}nav div{gap:10px}section{margin:30px auto}figure svg{border-radius:4px}header{padding-top:35px}}
+figure img{display:block;width:100%;height:auto}figure.illustration{max-width:690px}
+section figure img{width:100%;height:auto}.formula{text-align:center;background:#f3f6fa;padding:14px}#network table,#interval table{font-size:clamp(12px,2.4vw,16px)}
+.title-detail{display:block;font-size:clamp(22px,3vw,34px);line-height:1.2;letter-spacing:-.025em;max-width:740px;text-wrap:balance;margin:12px auto}
+h3{font-size:22px;line-height:1.25;font-weight:500;margin:26px 0 10px}section section{margin:24px 0}figure{margin:22px auto}figcaption strong{color:var(--ink)}pre{background:#f4f7fb;padding:14px;font-size:14px;overflow:auto}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}#try a{overflow-wrap:anywhere}table{margin:14px 0;line-height:1.4}#learning table th{vertical-align:bottom}#learning td:first-child{font-variant-numeric:tabular-nums}
+@media(max-width:600px){table,#interval table,#network table{display:block;overflow-x:auto;font-size:13px}th,td{padding:7px 4px}h2{font-size:27px}.formula{font-size:14px;padding:8px}}
+h4{font:600 16px/1.4 system-ui,sans-serif;color:var(--ink);margin:20px 0 10px}
+#references ol{padding-left:1.5em;font-size:16px;line-height:1.45}#references li{margin:0 0 .65em;break-inside:avoid;overflow-wrap:anywhere}sup{font-size:.72em;line-height:0}
+@media print{
+  #learning>p:first-of-type{break-after:avoid}
+  #references ol{font-size:9.5pt;line-height:1.36;margin-bottom:5pt}#references li{margin-bottom:.45em}footer{padding:6pt 0 0}
+  @page{size:A4;margin:16mm 18mm 19mm;@bottom-center{content:counter(page);font:9pt Georgia,serif;color:#4e6076}}
+  body{print-color-adjust:exact}.authors{font-size:11pt}header small{font-size:9pt}
+  body,.abstract p{font-size:11pt;line-height:1.45}
+  nav{display:none}
+  header,main,footer,section,section section{width:100%;max-width:none;margin:0 auto}
+  header{padding:0 0 12pt}h1{font-size:32pt}.title-detail{font-size:17pt}
+  h2,h3,h4{break-after:avoid;margin:14pt 0 6pt}
+  h2{font-size:18pt}h3{font-size:14pt}h4{font-size:11pt}
+  p{orphans:3;widows:3;margin-bottom:7pt}
+  figure,table,pre,.formula{break-inside:avoid}
+  figure{margin:12pt auto}figure img,figure svg{max-height:155mm;object-fit:contain}
+  table,#interval table,#network table{display:table;overflow:visible;font-size:9pt}
+  caption,figcaption,footer{font-size:9pt}
+  pre{white-space:pre-wrap;overflow:visible;font-size:9pt}
+  pre code{overflow-wrap:anywhere}
+}
+@media screen {
+  :root{--ink:#182333;--blue:#204e87;--muted:#46596e}
+  body{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.59}
+  nav,header,main,footer{width:min(calc(100% - 2.25rem),760px)}
+  nav{justify-content:center;gap:0 clamp(1rem,4vw,2.6rem);padding:.1rem 0 .45rem;border-color:#c5ceda}
+  nav a{display:inline-flex;align-items:center;min-height:2.6rem;font-weight:500}
+  header{text-align:center;padding:clamp(1.4rem,4vw,2.4rem) 0 .5rem}
+  header,nav,h1,.title-detail,.authors,.authors small{font-family:system-ui,sans-serif}
+  .edition{font-size:.92rem;line-height:1.4;color:var(--muted);margin-bottom:1rem}
+  h1{font-size:clamp(1.75rem,7.8vw,3.35rem);line-height:1.14;font-variant:normal;font-weight:680;letter-spacing:-.04em}
+  .title-detail{font-size:clamp(1.1rem,2.4vw,1.52rem);font-weight:450;line-height:1.32;color:#35465d;margin:.8rem auto 1.4rem;max-width:43ch;text-wrap:balance;letter-spacing:-.012em}
+  .authors{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.35rem 1rem;margin:0 auto .6rem;font-weight:650;font-size:1.03rem;line-height:1.45}
+  .authors small{font-size:.95rem;font-weight:400;color:var(--muted);text-wrap:balance;border-left:1px solid #c5ceda;padding-left:1rem}
+  @media(max-width:720px){.authors small{border:0;padding:0}}
+  main{counter-reset:equation}
+  main>section{max-width:43rem;margin:3.75rem auto}
+  main>section~section:not(#introduction){border-top:1px solid #d5dce7;padding-top:2.4rem}
+  main>#appendix~section{max-width:100%}
+  section section{max-width:100%}
+  main p{margin-bottom:1em;text-wrap:pretty}
+  @media(min-width:800px){
+    main>section:not(#appendix~section) figure:not(.illustration){width:760px;max-width:none;margin-inline:calc(50% - 380px)}
+  }
+  main>.abstract{max-width:660px;margin:1.25rem auto 2.75rem}
+  .abstract p{font-size:inherit}
+  p,li,caption,figcaption{overflow-wrap:anywhere}
+  h2,h3,h4,.abstract h2{font-family:system-ui,sans-serif;line-height:1.26;text-wrap:balance;font-variant:normal}
+  :is(h2,h3)[data-number]{display:flex;align-items:baseline;gap:.45em;font-variant-numeric:lining-nums}
+  h2,.abstract h2{font-size:clamp(1.6rem,1.22rem + 1.15vw,2rem);font-weight:650;letter-spacing:-.03em;margin-bottom:1.25rem}
+  .abstract h2{font-size:1.5rem;text-align:center}
+  :is(h2,h3)[data-number]::before{content:attr(data-number);font:inherit;letter-spacing:inherit;flex:none}
+  h3{font-size:clamp(1.22rem,1.1rem + .4vw,1.42rem);letter-spacing:-.018em;font-weight:600;margin:2.4rem 0 .8rem}
+  h4{font-size:1.04rem;letter-spacing:-.008em;font-weight:600;margin:1.8rem 0 .65rem}
+  main>section:is(#learning,#interval,#network,#results,#finish,#related-work) p>strong:first-child:not(:has(~strong)){font-weight:400;font-style:italic}
+  h2+h3,h2+section>h3:first-child{margin-top:1.5rem}
+  figcaption,caption{font:.97rem/1.5 Georgia,serif;color:#364459}
+  figure{margin:1.6rem auto;max-width:100%}
+  figure img,figure svg{cursor:zoom-in}
+  figure button{display:block;width:100%;background:none;border:0;padding:0;cursor:zoom-in}
+  button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+  dialog{max-width:96vw;width:fit-content;border:0;padding:.8rem;background:white;color:var(--ink);max-height:94dvh}
+  dialog::backdrop{background:#0c1629b8}
+  dialog form{display:flex;align-items:center;justify-content:space-between;gap:1rem;font:600 1rem system-ui,sans-serif;margin-bottom:.6rem}
+  dialog button{font:inherit;padding:.6rem .9rem;border:1px solid #a4b2c2;background:white;color:var(--ink);border-radius:.25rem;cursor:pointer}
+  dialog div{max-width:calc(96vw - 1.6rem);max-height:calc(94dvh - 5rem);overflow:auto}
+  dialog img{display:block;width:clamp(740px,86vw,1160px);height:auto}
+  body:has(dialog[open]){overflow:hidden}
+  table,#network table,#interval table{font:clamp(.875rem,2.25vw,1rem)/1.4 Georgia,serif;font-variant-numeric:tabular-nums}
+  thead{border-block:1.4px solid #748296}
+  tbody{border-bottom:1.4px solid #748296}
+  td,th{padding:.5rem .3rem}
+  .formula{counter-increment:equation;background:transparent;font:1.25em/1.5 "Times New Roman",serif;margin:1.2em 0;padding:.3em 0}
+  .formula .fraction{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.35}
+  .formula .fraction>span:first-child{border-bottom:1px solid currentColor}
+  .formula::after{content:"(" counter(equation) ")";float:right;font-size:.8em}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{overflow-wrap:anywhere}
+  @media(max-width:620px){
+    nav{display:grid;grid-template-columns:repeat(3,max-content);justify-items:center;font-size:clamp(.82rem,3.7vw,.95rem);gap:0 clamp(.8rem,6vw,2.4rem);padding:.1rem 0 .35rem}
+    .authors{flex-direction:column;align-items:center}
+    .authors small{border:0;padding:0;font-size:.94rem}
+    header{padding-bottom:.3rem}
+    h1{font-size:clamp(1.7rem,8.15vw,3rem)}
+    main>section{margin:2.6rem auto}
+    main>section~section:not(#introduction){padding-top:1.65rem}
+    h3{margin-top:2rem}
+    figure{margin:1.35rem auto}
+    table,#interval table,#network table{display:table;width:100%;font-size:clamp(.75rem,3.25vw,.92rem)}
+    th,td{padding:.48em .16em}
+    th{overflow-wrap:normal}
+    #evidence table{font:clamp(.75rem,3.5vw,.95rem)/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+    #evidence th{font-size:.93em}
+    #evidence td,#evidence th{padding-inline:.1em}
+    #evidence th:nth-child(4){width:17%}
+    .formula{font-size:clamp(1rem,4.1vw,1.15rem)}
+    .formula::after{float:none;margin-left:.8em}
+    #references ol{padding-left:1.2em}
+    figcaption,caption{font-size:.95rem}
+    pre{font-size:.8125rem;padding:.75rem}
+  }
+}
+@media print{figure button{display:contents}dialog{display:none}}
+#appendix{border-top:2px solid #708097;padding-top:1rem;break-before:page}
+
+#appendix~section table{font-variant-numeric:tabular-nums}
+@media(max-width:650px){#appendix p:first-of-type::after{display:block;content:"Swipe sideways to see all columns in wide tables.";color:#53647a;font-size:.95rem;margin-top:.8rem}}
+#scaling-record td:nth-child(3),#scaling-record th:nth-child(3){text-align:left}
+@media(max-width:650px){#appendix~section table{display:block;overflow-x:auto;max-width:100%;font-size:.85rem}#appendix~section :is(td,th){padding:.4em;white-space:nowrap}#appendix~section caption{position:sticky;left:0;width:min(80vw,100%);white-space:normal}}
+.agent-prompt{border-left:3px solid var(--blue);padding:.65em 1em;background:#f4f7fb;overflow-wrap:anywhere}
+.copy-prompt{font:600 14px system-ui;color:var(--blue);background:white;border:1px solid currentColor;border-radius:4px;padding:.45em .8em;cursor:pointer;margin-left:.6em}
+@media print{.copy-prompt{display:none}}
+@media screen and (max-width:760px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  nav a,.copy-prompt,dialog button{min-height:44px;min-width:44px;justify-content:center}
+  nav a{white-space:nowrap}
+  h1{font-size:clamp(1.55rem,8vw,3.6rem)}
+  p,li,figcaption{text-wrap:pretty}
+  figure button::after{content:"Tap to enlarge";display:block;color:var(--blue);font:500 .84rem/1.6 system-ui,sans-serif;margin:.25rem auto}
+  dialog{width:96vw;padding:.65rem}
+  dialog form{gap:.35rem;font-size:.95rem}
+  dialog button{padding:.45rem .7rem}
+  dialog div{margin:auto;overscroll-behavior:contain}
+  dialog img{width:var(--zoom,760px);max-width:none}
+  dialog .size{margin-left:auto}
+  #appendix~section table{overscroll-behavior-x:contain}
+  pre{white-space:pre;overflow-x:auto;line-height:1.55}
+}
+@media screen and (min-width:761px){dialog .size{display:none}}
+@media screen and (max-width:355px){nav{column-gap:.7rem}.formula{font-size:.94rem}}
+@media screen{
+  html{scroll-padding-top:56px}
+  .reader{position:fixed;inset:0 0 auto;z-index:5;background:#fff;border-bottom:1px solid #d5dce6;color:var(--blue)}
+  .reader>div{display:flex;align-items:center;width:min(calc(100% - 2rem),760px);margin:auto;gap:.8rem}
+  .reader button{display:flex;align-items:center;gap:.65rem;min-width:0;min-height:44px;background:white;color:inherit;border:0;cursor:pointer;font:500 .97rem system-ui,sans-serif;padding:0}
+  .reader span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reader button::after{content:"";width:.42rem;height:.42rem;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .reader button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+  .reader>div>a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin-left:auto;text-decoration:none;font:500 .9rem system-ui,sans-serif}
+  #contents{position:absolute;top:100%;left:max(.5rem,50% - 380px);width:min(25rem,100% - 1rem);max-height:min(75dvh,100dvh - 60px);overflow:auto;overscroll-behavior:contain;background:white;padding:.5rem;border:1px solid #d5dce7;border-radius:.5rem;box-shadow:0 8px 26px #16274020}
+  #contents a{color:var(--ink);font:500 1rem/1.35 system-ui,sans-serif;min-height:44px;display:flex;align-items:center;flex:1;padding:.55rem .65rem;text-decoration:none;border-radius:.3rem}
+  #contents a:hover,#contents button:hover{background:#f4f6fa}
+  #contents a[aria-current]{background:#eaf1fa;color:var(--blue)}
+  #contents div{display:flex;align-items:center}
+  #contents button{justify-content:center;min-width:44px;border-radius:.3rem}
+  #contents b{font:inherit;color:var(--muted);min-width:1.75rem}
+  #contents ul{list-style:none;padding:0;margin:0 0 .4rem 1rem;border-left:1px solid #ccd7e5}
+  #contents li a{font-weight:400;font-size:.94rem;color:#344863;padding-left:1rem}
+  #contents li b{min-width:2.1rem}
+  #contents .break{border-top:1px solid #d5dce7;margin-top:.35rem;padding-top:.35rem}
+  .reader i{position:absolute;inset:auto 0 -1px;height:2px;background:var(--blue);transform-origin:left}
+}
+@media screen and (max-width:760px), screen and (max-width:960px) and (max-height:500px) and (pointer:coarse){
+  .reader{--mobile-menu:1}
+  .reader>div>button{flex:1}
+  html:has(.reader.menu-open),html:has(.reader.menu-open) body{overflow:hidden;overscroll-behavior:none}
+  .reader.menu-open{
+    display:flex;flex-direction:column;height:100vh;height:100dvh;
+    padding-top:env(safe-area-inset-top);border:0
+  }
+  .reader.menu-open>div{flex:none;border-bottom:1px solid #d5dce7;touch-action:manipulation}
+  .reader.menu-open>i{display:none}
+  .reader.menu-open #contents{
+    position:static;flex:1;min-height:0;max-height:none;box-shadow:none;
+    border:0;overscroll-behavior:none
+  }
+  .reader.menu-open>div>button::after{content:none}
+  .reader.menu-open>div>button::before{content:"×";font-size:1.55rem;font-weight:400}
+
+  #contents{
+    inset-inline:0;width:100%;border-inline:0;border-radius:0;
+    padding-left:max(.5rem,env(safe-area-inset-left));
+    padding-right:max(.5rem,env(safe-area-inset-right));
+    padding-bottom:max(.5rem,env(safe-area-inset-bottom))
+  }
+  #contents a{min-width:0;overflow-wrap:anywhere}
+}
+@media print{.reader{display:none}}
+</style></head><body id="top">
+<header><div class="edition">Preprint · 13 December 2026</div><h1>Backprop, Occasionally.<span class="title-detail">Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback</span></h1><p class="authors">Ondrej Kuchta <small>AI assistance from Grok “Mad Scientist” and OpenAI Codex</small></p></header>
+<nav aria-label="Paper and resources"><a href="#results">Results</a><a href="#throughput">AF-124M</a><a href="#planned">AF-3B</a><a href="#try">Try it yourself</a><a href="https://github.com/OndrejKuchta/backprop-occasionally">GitHub</a><a href="backprop-occasionally.pdf">PDF ↓</a></nav>
+<main><section class="abstract" id="abstract"><h2>Abstract</h2><p><strong>Can a neural network learn how to train itself between occasional backward passes?</strong></p>
+<p>Normally, feedback travels backward through the entire model on every training step, telling each layer what to change. That’s backpropagation. <strong>What if we could do that just once every ten steps? Or even every eighty?</strong></p>
+<p>I call this <strong>Anticipated Feedback (AF)</strong>. Essentially, I teach the model to predict its own feedback. I split the model into groups of layers and give each earlier group a small neural network called a decoder. On every step, the last group tells all the others how the model got its prediction wrong. Each decoder learns to predict what that means for its own layers. Occasionally, I run full backpropagation to teach all the decoders at once. I save those answers and reuse them between backward passes. That’s replay.</p>
+<p><strong>AF lets different parts of one large model learn in parallel without waiting for full backpropagation on every step.</strong> I can train a model too big for one gaming GPU by splitting it across several, even when they’re <a href="#network">thousands of kilometers apart</a> and connected over the internet.</p>
+<p><strong>There’s no free lunch.</strong> With AF, I’m trading extra compute and a small gap in prediction quality for decentralization and faster training.</p>
+<p>I estimate AF required 82% more compute per token than ordinary backpropagation at 124M parameters, but only 13% more at 3B. As the model grows, the decoders account for a much smaller share of the total computation. I’m confident further optimizations can bring this overhead down even more.</p>
+<p>I trained two models to see how much prediction quality I’d lose and how well AF scales to longer training runs and larger models.</p>
+<ul>
+<li><strong><a href="#throughput">AF-124M</a>:</strong> Prediction loss was 5.09% higher than with ordinary backpropagation after 7.79 billion tokens.</li>
+<li><strong><a href="#planned">AF-3B</a>:</strong> The gap was 10.46% after 3.04 billion tokens.</li>
+</ul>
+<p>There’s room to narrow the gap, too. In a separate shared-decoder experiment, I closed 32% of the gap. Training longer or using distributed LoRA might narrow it further.</p>
+<p>With AF, <strong>training can be faster and decentralized.</strong> Training the larger AF-3B was 2.63× faster on 32 RTX 4090 gaming GPUs, even at just 48.5% utilization, than projected for ordinary backpropagation on a single B300.</p>
+<p>In a separate run, I trained AF-3B across GPUs in Czechia, Romania, Iceland and the Netherlands. Each step took 2.89 seconds on average.</p>
+<p>I’ve shared <a href="https://huggingface.co/xkucht04/backprop-occasionally/tree/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18">AF-124M weights</a>, <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400">AF-3B weights</a> and the <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/af/step-046400">training checkpoint</a> on Hugging Face. The training code, results and <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/examples/AnticipatedFeedback.py">toy example</a> are on <a href="https://github.com/OndrejKuchta/backprop-occasionally">GitHub</a>.</p></section>
+<section id="introduction"><h2>Introduction</h2>
+<p>Suppose I run backpropagation on step 10. By step 11 the model is already reading new text. What can I still use from step 10?</p>
+<p>I can save what each part of the model saw and the feedback it received. Now I have an example I can use to teach it how to handle the next batch.</p>
+<h3>One model, cut in half</h3>
+<p>In the <a href="#try">toy example</a>, I split a four-layer transformer in half, right after layer 2.</p>
+<p>Say the model predicts “dog” when the next word is “mouse.” What should layer 2 have done differently? Normally I’d have to work backward through layers 4 and 3 to find out.</p>
+<section id="decoder"><h3>How the decoder works</h3>
+<p>The simplest thing I can do is pass the error signal from layer 4 straight to layer 2. That works surprisingly well. To see if I could close more of the gap to backpropagation, I put a small neural network at the cut. I call it a decoder. It sees what came out of layer 2 and how the model got the word wrong.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 590" role="img" aria-labelledby="fbTitle fbDesc">
+<title id="fbTitle">How a decoder learns between backward passes</title><desc id="fbDesc">The toy decoder uses the layer output and the shared error signal. With four groups, three decoders get that signal every step and receive exact feedback every tenth step.</desc>
+<g transform="translate(20,0)"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#234fa2"/></marker></defs>
+<rect width="680" height="270" rx="12" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif">
+<rect x="18" y="18" width="290" height="68" rx="6" fill="#e2edff"/>
+<rect x="372" y="18" width="290" height="68" rx="6" fill="#e2edff"/>
+<text x="163" y="46" text-anchor="middle" font-size="20" fill="#234fa2" font-weight="650">From layer 2</text>
+<text x="163" y="70" text-anchor="middle" font-size="17" fill="#17243a" font-weight="500">What my layers produced</text>
+<text x="517" y="46" text-anchor="middle" font-size="20" fill="#234fa2" font-weight="650">From layer 4</text>
+<text x="517" y="70" text-anchor="middle" font-size="17" fill="#17243a" font-weight="500">How the prediction was off</text>
+<path d="M163 86V105H283V125" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M517 86V105H397V125" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="208" y="128" width="264" height="48" rx="6" fill="#234fa2"/>
+<text x="340" y="159" text-anchor="middle" font-size="20" fill="white" font-weight="650">Decoder at the split</text>
+<path d="M340 176V201" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="106" y="204" width="468" height="48" rx="6" fill="#dcefea"/>
+<text x="340" y="235" text-anchor="middle" font-size="20" fill="#11675e" font-weight="650">Estimated gradient at layer 2</text></g>
+</g>
+<g transform="translate(0,304)"><defs><marker id="fbf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#30445b"/></marker><marker id="fbb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#2454a6"/></marker><marker id="fba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#a34816"/></marker></defs>
+<rect width="720" height="282" rx="14" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="18" fill="#17243a">
+<text x="360" y="31" font-size="20" font-weight="650" fill="#2454a6">Every step · shared signal</text>
+<rect x="27" y="83" width="138" height="44" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="96" y="111" font-size="18" font-weight="650" fill="#2454a6">Decoder A</text>
+<path d="M96 55V80" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fbb)"/>
+<rect x="203" y="83" width="138" height="44" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="272" y="111" font-size="18" font-weight="650" fill="#2454a6">Decoder B</text>
+<path d="M272 55V80" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fbb)"/>
+<rect x="379" y="83" width="138" height="44" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="448" y="111" font-size="18" font-weight="650" fill="#2454a6">Decoder C</text>
+<path d="M448 55V80" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fbb)"/>
+<rect x="555" y="83" width="138" height="44" rx="9" fill="white" stroke="#86a8df" stroke-width="1.5"/>
+<text x="624" y="111" font-size="18" font-weight="650" fill="#2454a6">GPU D</text>
+<path d="M624 83V55H96" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M24 149H696" stroke="#cbd5e3"/>
+<text x="360" y="188" font-size="20" font-weight="650" fill="#a34816">Every 10th step · exact feedback too</text>
+<rect x="27" y="209" width="138" height="47" rx="9" fill="#fff1e6" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="96" y="239" font-size="18" font-weight="650" fill="#a34816">GPU A</text>
+<rect x="203" y="209" width="138" height="47" rx="9" fill="#fff1e6" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="272" y="239" font-size="18" font-weight="650" fill="#a34816">GPU B</text>
+<path d="M202 232h-33" fill="none" stroke="#a34816" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fba)"/>
+<rect x="379" y="209" width="138" height="47" rx="9" fill="#fff1e6" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="448" y="239" font-size="18" font-weight="650" fill="#a34816">GPU C</text>
+<path d="M378 232h-33" fill="none" stroke="#a34816" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fba)"/>
+<rect x="555" y="209" width="138" height="47" rx="9" fill="white" stroke="#d6a27d" stroke-width="1.5"/>
+<text x="624" y="239" font-size="18" font-weight="650" fill="#a34816">GPU D</text>
+<path d="M554 232h-33" fill="none" stroke="#a34816" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fba)"/>
+</g></g></svg><figcaption><strong>Figure 1.</strong> Above, the decoder estimates how the output of layer 2 should change. Below, the same idea scales to four groups. The last GPU shares one signal every step. Every tenth step, a full backward pass teaches the three decoders what feedback their own layers needed.</figcaption></figure>
+<p>Now both halves can work backward at once. The top half uses the error from the prediction. The bottom half uses the decoder’s estimate. All four layers still learn on every step.</p>
+</section>
+<p>One thing bothered me. If the decoder gets the answer slightly wrong, I use that answer to change the model. Then I ask it to predict feedback for the model I just changed. Wouldn’t those mistakes add up?</p>
+<p>What surprised me was how steadily AF kept learning. In a <a href="#experiments">12-layer experiment</a>, I ran full backpropagation every ten steps and changed only what I did in between. With the raw signal alone, prediction loss finished 20.05% above ordinary backpropagation. The decoder brought the gap down to 7.02%. Letting it practice on earlier examples, which I call replay, brought it down to 6.24%.</p>
+<p>Would that gap stay put? On the <a href="#throughput">longer AF-124M run</a>, it fell as low as 0.49%. Then it widened again, even as AF kept getting better at predicting the next word.</p>
+<p>What did that extra compute cost me in time? I trained AF-124M on 32 RTX 4090s and ran ordinary backpropagation on one B200. Counting each training step once, I estimate the distributed setup processed <a href="#wall-clock">1.68× as much text per hour</a>. Restarts cost me some of that advantage. Counting the steps I had to repeat, the lead fell to 14% per active training hour.</p>
+<h3>How is this different?</h3>
+<p>Once I had AF working, I went looking to see if anyone had beaten me to it. I started with <a href="https://people.idsia.ch/~juergen/FKI-125-90ocr.pdf">Jürgen Schmidhuber</a> <sup data-cite="schmidhuber">[1]</sup>. That saved some time.</p>
+<p>He was already exploring how one neural network could help train another in 1990. So I was at least 36 years late to that particular idea. I made sure to cite him first.</p>
+<p>In 2017, researchers at DeepMind got much closer to what I’m doing here. In their paper on <a href="https://proceedings.mlr.press/v70/jaderberg17a/jaderberg17a.pdf#page=2">synthetic gradients</a> <sup data-cite="synthetic-gradients">[2]</sup>, they cited Schmidhuber’s work and showed how to train a small neural network to predict the feedback that backpropagation would otherwise provide.</p>
+<p>More recently, <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/2b1c608556ce011d3a3381fe0c527136-Paper-Conference.pdf#page=9">GrAPE</a> <sup data-cite="grape">[3]</sup> explored occasional backpropagation, and <a href="https://arxiv.org/abs/2610.23145">ProxyProp</a> <sup data-cite="proxyprop">[4]</sup> learned to predict the output of the last layer. I wanted to see how far I could get by using one backward pass to teach several decoders what feedback their own layers should have received.</p>
+<p>Here’s why I cared about the wait. I could already split a model across GPUs with ordinary backpropagation. Put an ocean between two cards, though, and every batch has to make the full trip back. With AF, the cards still exchange data every step, but only one batch in ten needs that whole backward trip.</p>
+<p>I tested memory and distance separately. I split each copy of <a href="#planned">AF-3B</a> across four gaming GPUs and trained eight copies in one data center. Peak memory allocation on the busiest card was <strong>19.09 GiB</strong>. In a separate <a href="#network">150-step test</a>, every batch passed through four countries.</p>
+
+</section>
+<section id="learning"><h2>How do I teach the decoder?</h2>
+<p>How do I teach the decoder to predict something I’m deliberately avoiding calculating?</p>
+
+<p><strong>Well, I still calculate it. Just occasionally.</strong></p>
+<p>I call the number of steps between full backward passes <i>K</i>. In the toy example, <i>K</i> = 10. Every tenth step I run backpropagation through all four layers. I call that step an <em>anchor</em>.</p>
+<p>On step 10 I finally have both sides of a training example. I know what the decoder saw, and I know exactly what feedback layer 2 should have received. I call that measured gradient <em>exact feedback</em>. In between, the decoder predicts it.</p>
+<table><caption>Table 1. The four-layer example with the default settings.</caption><thead><tr><th>Step</th><th>First two layers use</th><th>Decoder learns from</th></tr></thead><tbody><tr><td>1</td><td>Prediction</td><td>No example yet</td></tr><tr><td>10</td><td>Exact gradient</td><td>Step 10</td></tr><tr><td>11</td><td>Prediction</td><td>Step 10 again</td></tr></tbody></table>
+<p>On step 11 the model has moved on to new text. The decoder can still learn from step 10 because I saved the inputs that went with the answer, even if that answer arrives late.</p>
+<section id="technical"><h3>What gradient does the decoder predict?</h3>
+<p>I know how a small change at layer 4 would affect the loss. What I need is the same information at layer 2. Instead of tracing the error back through layers 4 and 3, I trace it through the decoder.</p>
+<p>Here’s how I get the feedback on step 11 in <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/examples/AnticipatedFeedback.py">PyTorch</a>. The first two layers have produced <code>cut</code>. I’ve already run backpropagation through the last two, so I have the gradient at layer 4 in <code>top.grad</code>.</p>
+<pre><code>z = cut.detach().requires_grad_()
+g = top.grad.detach()
+proxy = z + decoder.proj(decoder.block(z))
+feedback = torch.autograd.grad(proxy, z, g)[0]
+cut.backward(feedback)</code></pre>
+<p>Why detach <code>cut</code> only to turn gradients back on? I want PyTorch to stop at layer 2 and give me the estimate. The last line then uses it to train the first two layers.</p>
+<p class="equation-intro">Here’s the <code>autograd.grad</code> line in math, with <i>P</i>(<i>z</i>) standing for <code>proxy</code>.</p>
+<p class="formula" aria-label="Estimated boundary gradient equals the derivative with respect to z of the inner product of P of z and g">ĝ = ∇<sub>z</sub> ⟨P(z), g⟩ = J<sub>P</sub>(z)<sup>T</sup> g.</p>
+<p>Here <i>z</i> is the output of layer 2, <i>g</i> is the gradient at layer 4 and <i>ĝ</i> is <code>feedback</code>, my estimate of the gradient at layer 2. <a href="https://arxiv.org/pdf/2610.23145#page=3">ProxyProp</a> <sup data-cite="proxyprop">[4]</sup> uses the same calculation. Their main method teaches the proxy to predict the final hidden state. I teach mine to get the gradient right.</p>
+<p>On step 10, I know the exact gradient at layer 2. Let’s call it <i>b</i>. How far off was my decoder? In the toy script, I divide the squared error by the squared size of <i>b</i>, with a tiny lower bound to avoid dividing by zero.</p>
+<p class="formula" aria-label="Decoder loss equals the squared norm of the prediction error divided by the larger of the squared norm of b and ten to the minus twenty">L<sub>decoder</sub> = <span class="fraction"><span>‖ĝ − b‖²</span><span>max(‖b‖², 10<sup>−20</sup>)</span></span>.</p>
+<p>Equation (1) tells me how to get feedback from the decoder. Equation (2) tells me how to teach it. On step 11, I run Equation (1) again on the saved inputs from step 10 and use Equation (2) to check the new prediction against the same answer. That’s replay.</p>
+
+<h4>Decoder architecture and training objective</h4>
+<p>At each cut I keep the local output <i>z</i>. I share <i>g</i>, the gradient at the final hidden layer, with every decoder. Each token gets one vector. In the toy script, a causal transformer block processes <i>z</i>. I project the result and add it back to <i>z</i>. The distributed trainer also has an input projection so I can choose the decoder’s width independently.</p>
+<p>I initialize the final projection to zero. That answers a question you might have had about step 1. Before the decoder has seen a single example, <i>P</i>(<i>z</i>) = <i>z</i>, so the vector–Jacobian product above passes <i>g</i> through unchanged.</p>
+<p>On an anchor in the toy script, I use the exact gradient for the lower layers. When I replay an example, I update only the decoder. Once training is over, I remove the decoder.</p>
+<p>There’s a catch. The decoder is learning how to give feedback to a model that’s changing underneath it. Each full backward pass gives it a fresh example of what the layers need now.</p>
+</section>
+<section id="gap"><h3>What can I get out of one backward pass?</h3>
+<p><strong>One backward pass teaches every decoder at once.</strong> With three splits, I get three training examples from the same pass, one for each decoder. I can even use late feedback to <a href="#supp-corrections">correct an update I’ve already made</a>. But how long can those examples keep the model learning?</p></section>
+
+</section>
+<section id="interval"><h2>How often do I need exact feedback?</h2>
+<p>Before I put an ocean between two GPUs, I wanted to take the network out of the picture. Could the decoder keep up with ordinary backpropagation on a single GPU?</p>
+<p>For this experiment I split a 12-layer model from the AF-124M family into four groups of three layers. I trained it twice, starting from two different random seeds. Each time I trained a second copy with ordinary backpropagation, starting from the same weights and reading the same 164 million tokens in the same order.</p>
+<p>I measured how well each model predicted unseen <a href="https://arxiv.org/abs/2406.17557">FineWeb</a> <sup data-cite="fineweb">[5]</sup> text in bits per byte (BPB). Lower is better. The gap tells me how much higher AF’s average loss was than backpropagation’s.</p>
+<section id="sparse"><h3>Does the gap keep growing?</h3>
+<p>At first it did. Then, with exact feedback every ten steps, something surprised me. <strong>For the last 30% of training, the gap stayed close to 6.3%.</strong></p>
+<figure><img src="figures/af124-k10.svg?v=2" alt="Both losses continue to fall through step 10,000. AF ends at 1.4569 BPB and backpropagation at 1.3714. The relative gap levels off near 6.3%."><figcaption><strong>Figure 2.</strong> AF-124M on one GPU. Each run covered 163.84 million tokens in 10,000 steps. AF used 1,000 full backward passes. Above, the lines show mean validation loss and shading spans the two seeds. Below, I compare those means at 40 matched checkpoints. <a href="data/af124-feedback.json">Download measurements</a>.</figcaption></figure>
+<figure><img src="figures/af124-k10-gap.svg?v=2" alt="The two-seed gap at K = 10 peaks at 7.22% at step 3,500 and levels off near 6.3% over the final 3,000 steps, ending at 6.24%."><figcaption><strong>Figure 3.</strong> I zoomed in on the green line in Figure 2 from step 2,500 onward. The solid line compares the two models’ mean losses. The other lines show each seed separately. Over the shaded final 3,000 steps, the mean gap stayed between 6.19% and 6.41% at all 13 evaluations. It widened slightly for one seed and narrowed for the other. <a href="data/af124-feedback.json">Download measurements</a>.</figcaption></figure>
+<p>What if both models had simply stopped learning? Over that stretch, loss fell <strong>2.16% with AF and 2.06% with backpropagation</strong>. Both made their best predictions at the end, on both seeds. I wanted to know what made that possible.</p>
+</section>
+<section id="experiments"><h3>How much of that came from the decoder?</h3>
+<p>Maybe the occasional backward passes were doing all the work. So I kept them exactly where they were and changed only what happened in between. First I passed the last layer’s signal straight through, which I call AF-Raw. Then I let each decoder learn from each answer once. Finally, I let it practice on old answers too.</p>
+<figure><img src="figures/af124-raw10.svg?v=2" alt="With 1,000 full backward passes in each run, the gap was 20.05% for AF-Raw, 7.02% for the decoder alone and 6.24% with replay."><figcaption><strong>Figure 4.</strong> I kept the same two seeds, text and feedback schedule. Shading spans the two seeds. The lower panel shows how far each method was above ordinary backpropagation. <a href="data/af124-feedback.json">Download measurements</a>.</figcaption></figure>
+<p>The decoder made the biggest difference. It brought the gap down from <strong>20.05% to 7.02%</strong>. Replay brought it down a little further, to <strong>6.24%</strong>. I saw that same order for both seeds, without asking for a single extra backward pass through the whole model.</p>
+</section>
+<section id="sweep"><h3>What if I wait longer?</h3>
+<p>I kept the same model, decoder and replay settings. Asking for exact feedback every twenty steps instead of ten brought the gap from 6.24% to 9.09%. Could I stretch it to forty or even eighty?</p>
+<figure><img src="figures/af124-feedback.svg?v=2" alt="At 10,000 steps, validation loss exceeded backpropagation by 6.24%, 9.09%, 31.23% and 25.14% for K = 10, 20, 40 and 80 respectively."><figcaption><strong>Figure 5.</strong> All five runs per seed saw 163.84 million tokens. Above, lines show mean validation loss and shading spans seeds 100 and 101. Below, I compare each schedule with ordinary backpropagation at 40 matched checkpoints. <a href="data/af124-feedback.json">Download measurements</a>.</figcaption></figure>
+<p>The model kept learning, but it fell much further behind. Curiously, <strong>eighty steps worked better than forty</strong> in this experiment. Could I still catch up if I started at eighty?</p>
+<p>I could. When I <a href="#supp-intervals">went back to ten early in training</a>, I recovered most of the lost ground.</p>
+</section>
+<section id="proxy-test"><h3>Which way of teaching the layers gets closer to backpropagation?</h3>
+<p>I went from 12 layers to 48 for a separate experiment. This time I wanted to compare two ways of teaching a small network at each split. In my implementation of <a href="#related-work">ProxyProp</a> <sup data-cite="proxyprop">[4]</sup>, I taught it to predict the last layer’s output. With AF, I taught it the feedback its own layers should have received and replayed those examples.</p>
+<p>Given the same training text, which came closer to backpropagation? <strong>AF did, on both seeds.</strong> The difference was bigger early on. Figure 6 shows the seed where it stood out most.</p>
+<figure><img src="figures/af124-proxy.svg?v=2" alt="At step 20,000 on fresh seed 101, AF with radial projection was 5.57% above backprop and ProxyProp-style was 15.21% above."><figcaption><strong>Figure 6.</strong> I show fresh seed 101 because it had the larger separation of the two seeds. The curves show the first 20,000 steps of the 48-layer comparison. At step 20,000, the gaps for seed 101 were 5.57% for AF and 15.21% for ProxyProp-style. At the same endpoint on seed 100, the gaps were 6.22% for AF and 11.09% for ProxyProp-style. AF used <i>K</i> = 10 throughout. <a href="data/af48-projected.csv">48-layer measurements</a>.</figcaption></figure>
+<p>My ProxyProp-style version caught up some of the distance. At the <a href="#horizon">last evaluation all three methods reached</a>, after 983 million tokens, the gaps averaged <strong>6.77% for AF and 9.23% for ProxyProp-style</strong>. I don’t know whether it would have caught up all the way.</p>
+<p>After I saw loss start rising again in earlier runs, I used <a href="#horizon">radial projection</a> on the predicted feedback from the start of both fresh AF runs.</p>
+</section>
+<section id="limitations"><h3>What if I give each method the same time?</h3>
+<p>Back in the <a href="#supp-budgets">12-layer comparison</a>, ordinary backpropagation won on one GPU. Of the alternatives, AF with replay gave me the best predictions for the same amount of text. For the same time or estimated compute, I did better without replay because I could afford more steps.</p>
+</section>
+</section>
+<section id="network"><h2>Training across the internet</h2>
+<p>So why spend extra compute predicting feedback? Put each group of layers on a different GPU and the answer gets easier to see.</p>
+<p>For AF-124M I put three layers on each of four cards. Every batch still goes forward through all four. But on nine steps out of ten, the first three cards can start working backward in parallel as soon as the last card sends them the shared signal.</p>
+<h3>How did I scale AF-124M from 4 GPUs to 32?</h3>
+<p>Four cards already hold the whole model between them. With 32 cards, I can train eight copies on different text. <strong>This is where I use DeepMind’s <a href="https://arxiv.org/abs/2311.08105">DiLoCo</a> <sup data-cite="diloco">[6]</sup>.</strong></p>
+<figure><img src="figures/scaling.svg" alt="Eight rows of four GPUs. AF works across each row. DiLoCo combines corresponding updates across the eight rows every 50 steps."><figcaption><strong>Figure 7.</strong> Read across a row to see one model. Read down a column to see eight copies of the same layers.</figcaption></figure>
+<p><strong>AF works without DiLoCo.</strong> I can stop at the first row and train one copy. Adding rows lets me process more text at once. Even with 32 cards, each one still holds just three layers.</p>
+<p>I set the two schedules independently. Inside each copy I asked for exact feedback every 10 steps (<i>K</i> = 10). Across copies, DiLoCo combined updates every 50 steps (<i>H</i> = 50).</p>
+<h3>Can I put one model in four data centers?</h3>
+<p>For this test I used <a href="#planned">AF-3B</a>, a much larger model with 52 layers. Every batch went through GPUs in Czechia, Romania, Iceland and the Netherlands. With 16 RTX PRO 6000s I trained four copies for 150 steps. All four copies agreed on the weights at every synchronization.</p>
+<p>How much slower was it? Across four countries I measured <strong>2.89 seconds per step</strong>. In one data center in Romania, 32 RTX 4090s took <strong>1.83 seconds per step</strong> while processing twice as much text per step. Both runs used exact feedback every ten steps and synchronized every 50. The hardware and number of copies changed too, so I can’t attribute the whole 58% difference to distance.</p>
+<p>I also trained across the Atlantic on <a href="#supp-hardware">32 RTX 4090s</a>, but the next synchronization failed, so I kept the long run at one site.</p>
+
+</section>
+<section id="results"><h2>Training AF-124M and AF-3B</h2>
+<p>I’d seen the gap level off on one GPU. I’d also managed to train across four countries. I still had two questions. Would AF keep learning over billions of tokens? Could I train a model whose training state wouldn’t fit on one gaming GPU?</p>
+<p>I used AF-124M for the first question and AF-3B for the second. The names give their approximate sizes in millions and billions of parameters.</p>
+<table><caption>Table 2. The two main training runs. I measured prediction loss on unseen text. Compute per token is an estimate. Both comparisons use backpropagation on the same amount of text as the reference.</caption>
+<thead><tr><th>Training setup</th><th>AF-124M</th><th>AF-3B</th></tr></thead><tbody>
+<tr><td>Layers</td><td>12</td><td>52</td></tr>
+<tr><td>Tokens</td><td>7.79 billion</td><td>3.04 billion</td></tr>
+<tr><td>RTX 4090s</td><td>32</td><td>32</td></tr>
+<tr><td>GPUs per copy</td><td>4</td><td>4</td></tr>
+<tr><td>Exact feedback</td><td>Every 10 steps</td><td>Every 10 steps</td></tr>
+<tr><td>Extra compute per token</td><td>82%</td><td>13%</td></tr>
+<tr><td>Final loss above backprop</td><td><strong>5.09%</strong></td><td><strong>10.46%</strong></td></tr>
+</tbody></table>
+<section id="throughput"><h3>AF-124M · Does the gap stay flat over billions of tokens?</h3>
+<p>I gave AF-124M about 48 times as much text as in the <a href="#sparse">decoder experiment</a>. This was a new run. I kept <i>K</i> = 10, changed the learning rate schedule and feedback timing, and used DiLoCo to combine eight copies.</p>
+<p><strong>AF improved at every checkpoint, but the gap didn’t stay flat.</strong> It narrowed to 0.49% after about 3.1 billion tokens. Then backpropagation improved faster. At the three checkpoints in the final quarter, the gap grew from 3.60% at 80× to 4.65% at 90× and 5.09% at 100× (7.79 billion tokens).</p>
+<figure><img src="figures/af124-100x.svg?v=2" alt="AF and backprop validation losses both fall across ten milestones. The relative gap reaches 0.49% at 40× and rises to 5.09% at 100×."><figcaption><strong>Figure 8.</strong> I evaluated both methods on the same dev split in CPU float32, using the eight-replica average for AF. Lower is better. At the final checkpoint AF scored 1.20411 BPB and backpropagation 1.14575. The ten points correspond to <a href="#evidence">10× through 100×</a>. <a href="data/af124-100x.csv">Download the ten measurements</a>.</figcaption></figure>
+
+</section>
+<section id="planned"><h3>AF-3B · Does it still work at three billion parameters?</h3>
+<p><strong>I trained a 3.15-billion-parameter model with a peak allocation of 19.09 GiB on the busiest card.</strong> I split each copy across four RTX 4090s and trained eight copies in parallel in Romania. Each copy had three decoders, each 1,024 units wide. I ran a full backward pass every ten steps and used DiLoCo to combine updates every 50 steps.</p>
+<p>I put 12 layers on each end and 14 on each middle card because the end cards also hold the vocabulary tables.</p>
+<figure><img src="figures/af3b-layout.svg?v=2" alt="The four stages held 12, 14, 14 and 12 layers. Peak allocations were 18.11, 18.97, 18.97 and 19.09 GiB."><figcaption><strong>Figure 9.</strong> Each stripe is one layer. For each stage I show the highest allocation I recorded across the eight copies during AF-3B training on 32 RTX 4090s. <a href="data/af3b-memory.csv">Peak memory by stage</a>.</figcaption></figure>
+<p>Why split it at all? In 32-bit precision, the weights, gradients and two Adam moment estimates alone would take about 47 GiB. Each of my cards had 24 GiB. I measured <a href="#supp-hardware">peak allocation</a> on all 32 during training.</p>
+
+<p><strong>Why did the overhead fall?</strong> I went from 12 layers to 52 and still needed only three decoders. At 3B they’re also narrower than the layers they serve. Including replay, their <a href="#supp-arithmetic">share of AF’s compute</a> fell from an estimated 36.3% to 4.6%. That helps explain why I estimate AF needed only <strong>13% more compute per token</strong> than ordinary backpropagation at 3B.</p>
+<p>I gave AF-3B and its backpropagation control the same 3.04 billion tokens. I tested them on the same 250 unseen documents <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-023200">halfway through</a> and again at the end. <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/7347f426470518c69cd03cf34132b197c8639f22/experiments/AF3B-1x/af-k10-h50-1024-fp/metrics-1x">AF</a> improved from 1.14762 to <strong>1.09142 BPB</strong>. The <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/experiments/AF3B-1x/bp-diloco4-b300/metrics-1x">backpropagation control</a> improved from 1.05072 to 0.98809 BPB. The gap went from 9.22% to <strong>10.46%</strong>.</p>
+<p>The control used four B300s and combined four copies every 200 steps. Both setups saw the same amount of text, but the number of copies, synchronization intervals and checkpoint schedules differed.</p>
+<p>I had to restart AF twice. After the second stop, I turned on <a href="#horizon">radial projection</a> at all three splits shortly after the halfway evaluation. With only two evaluations on unseen text and a change between them, I can’t tell how much that helped.</p>
+<figure><img src="figures/af3b-1x.svg?v=2" alt="Training loss fell for both models. At 3.04 billion tokens AF scored 1.09142 bits per byte on unseen text versus 0.98809 for backpropagation."><figcaption><strong>Figure 10.</strong> AF-3B. Left, I averaged training loss over 400-step windows, sampling every ten steps across all copies. Right, I evaluated both models at 1.52 and 3.04 billion tokens on the CPU in FP32. Lower is better in both panels. <a href="data/af3b-1x.csv">Download measurements</a> · <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400">Final weights</a> · <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/af/step-046400">Training checkpoint</a>.</figcaption></figure>
+</section>
+<section id="wall-clock"><h3>How much time and compute did it take?</h3>
+<p>Did spreading the work across more GPUs save time? For AF-124M it did during active training. For AF-3B the four B300s finished first. I compared the time to read the same text. Reaching the same prediction quality is a different question.</p>
+<table><caption>Table 3. Training hours for each full token budget. AF used 32 RTX 4090s. I reconstructed AF-124M’s active times from progress logs and the AF-3B control’s elapsed time from worker logs.</caption>
+<thead><tr><th>Model</th><th>Time counted</th><th>AF</th><th>Backprop</th></tr></thead><tbody>
+<tr><td>AF-124M</td><td>Unique steps</td><td>7.86 h</td><td>13.21 h (1 B200)</td></tr>
+<tr><td>AF-124M</td><td>All active training</td><td>11.60 h</td><td>13.23 h (1 B200)</td></tr>
+<tr><td>AF-3B</td><td>Start to finish</td><td>25.83 h</td><td>16.39 h (4 B300s)</td></tr>
+</tbody></table>
+<p>On AF-124M, counting each step once gave me 68% more text per hour. Counting the steps I had to repeat after restarts brought that down to 14%. Both figures exclude <a href="#supp-cost">time spent paused or recovering</a>.</p>
+<p><strong>What about one B300?</strong> I didn’t run that comparison. If four B300s process exactly four times as much text per hour as one, I’d expect AF-3B to train at <a href="#supp-cost">2.63× the single-card rate</a> on unique steps. The clocks in Table 3 show what happened on the hardware I actually used.</p>
+</section>
+</section>
+
+<section id="finish"><h2>Can I close the gap with the same amount of text?</h2>
+<p>I tried two ideas on smaller models. In one I changed how often I asked for feedback. In the other I changed where it came from.</p>
+<h3>What if I ask more often near the end?</h3>
+<p>I saved a 12-layer model 90% of the way through training and finished it twice on exactly the same text. One copy kept getting exact feedback every tenth step. The other got it every step. I compared both with a model that had used ordinary backpropagation from the start.</p>
+<p><strong>With exact feedback on every remaining step, I closed 67% of the gap I had at the checkpoint.</strong> Relative to the reference model, the gap fell from 3.53% to 1.17%.</p>
+<figure><img src="figures/finish.svg?v=2" alt="At 90% of training, both paths start 0.0613 bits per byte behind backpropagation. The gap then falls to 0.0202 with a full backpropagation finish and rises to 0.0678 with continued AF."><figcaption><strong>Figure 11.</strong> The final fifth of training on FineWeb. Zero means matching the reference at the same token count. Each point uses the unrounded losses of the two models being compared. Twelve layers, width 160, seed 100, 645.8 million tokens. <a href="data/finish.json">Download measurements</a>.</figcaption></figure>
+<p>The model can <a href="https://arxiv.org/abs/1811.06965">stay split across GPUs</a> <sup data-cite="gpipe">[7]</sup> for that last stretch, although more frequent feedback means more communication.</p>
+<h3>Could one decoder help several groups at once?</h3>
+<p>In a separate experiment on AF-97M, I found that the earlier layers learned better if I waited for feedback from layer 36 instead of sending the signal from the very top. Could I get some of that benefit without the wait?</p>
+<p>I used Equation (1) once at layer 36 and shared the prediction with all three earlier groups. I taught that one decoder using the measured gradient at layer 36 and replay, just as in Equation (2). <strong>In the first run, the whole recipe closed <a href="#layer36">32% of the gap</a> between plain AF and backpropagation.</strong> I also changed how I corrected earlier predictions, replayed examples and compressed the message. I can’t give the decoder all the credit.</p>
+<p>On <a href="#layer36-check">two fresh seeds</a> I isolated the change to the message. It helped both times, but by much less. I haven’t tested this on AF-124M or AF-3B.</p>
+<h3>What would I try next?</h3>
+<p>I’d like to try increasing the frequency gradually over several stages, or freezing the model and training small <a href="https://arxiv.org/abs/2106.09685">LoRA adapters</a> <sup data-cite="lora">[8]</sup> on the GPUs that already hold the layers. I haven’t tested either idea yet.</p>
+</section>
+<section id="related-work"><h2>Where does AF fit in?</h2>
+<h3>What can I send straight to an earlier layer?</h3>
+<p><a href="https://proceedings.neurips.cc/paper_files/paper/2016/hash/d490d7b4576290fa60eb31b5fc917ad1-Abstract.html">Direct Feedback Alignment</a> <sup data-cite="dfa">[9]</sup> sends the output error through fixed random connections. In the <a href="https://arxiv.org/pdf/2501.17086#page=7">zero-iteration version of Highway-BP</a> <sup data-cite="highway-bp">[10]</sup>, every layer gets the final gradient unchanged. That’s the signal I used in <a href="#experiments">AF-Raw</a>. It got the model learning, but I could do much better by teaching each group how to interpret it.</p>
+<h3>What can I learn from an occasional backward pass?</h3>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/2b1c608556ce011d3a3381fe0c527136-Paper-Conference.pdf#page=9">GrAPE</a> <sup data-cite="grape">[3]</sup> used one batch of exact feedback on each pass through WikiText-103. It got worse at predicting the next word when the authors spaced those updates ten passes apart.</p>
+<p><a href="https://proceedings.mlr.press/v70/jaderberg17a.html">Synthetic gradients</a> <sup data-cite="synthetic-gradients">[2]</sup> let a layer predict its own feedback. <a href="https://proceedings.mlr.press/v267/nair25b.html">FSL-SAGE</a> <sup data-cite="fsl-sage">[11]</sup> periodically teaches a predictor at a client–server split. I use one backward pass to teach several predictors at once. Each sees the same signal from the last layer and the output of its own layers.</p>
+<p><a href="https://arxiv.org/abs/2610.23145">ProxyProp</a> <sup data-cite="proxyprop">[4]</sup> comes closest to my decoder. I use the <a href="https://arxiv.org/pdf/2610.23145#page=3">same calculation as ProxyProp</a> to send feedback through a group of layers. Their main method predicts the last layer’s output. Getting that output right still leaves room to get the gradient wrong. I teach my decoders the gradient directly and replay those examples.</p>
+<p>The authors also <a href="#supp-comparisons">tested gradient targets</a>. Their <a href="https://arxiv.org/pdf/2610.23145#page=8">language experiments covered only fine-tuning</a>. I compared my implementation of their main idea with AF while training from scratch in <a href="#proxy-test">Figure 6</a>.</p>
+<h3>How do I split the work across machines?</h3>
+<p><a href="https://arxiv.org/abs/2301.11913">SWARM</a> <sup data-cite="swarm">[12]</sup> and <a href="https://arxiv.org/abs/2607.13332">Agora</a> <sup data-cite="agora">[13]</sup> overlap work on different batches. Each batch still makes the <a href="#supp-agora">full backward trip</a>. With AF the last GPU sends a shared signal every step, but on nine steps out of ten the earlier GPUs can skip that return trip through all the layers.</p>
+<p>DeepMind’s <a href="https://arxiv.org/abs/2311.08105">DiLoCo</a> <sup data-cite="diloco">[6]</sup> solves a different problem. It lets copies of a model train independently for a while. I use <a href="#network">AF within each copy and DiLoCo between copies</a>.</p>
+<p>My question was how much I could get out of one occasional backward pass. Could I use it to teach several decoders, reuse the answers and keep different parts of a large model learning in parallel? That’s what I tested here.</p>
+</section>
+<section id="limits"><h2>Limitations</h2>
+<p>Every batch still has to travel forward, and a signal has to come back. I trained AF-3B across four countries for 150 steps. In a separate transatlantic test, each step took longer and synchronization failed. I kept the full run at one site to save time and money.</p>
+<p>There’s also a difference between making better use of the text and making better use of a GPU. Replay helped at the same token count. On one GPU, I got closer to backpropagation by spending that time on more steps without replay. At 3B, the backpropagation setup finished first.</p>
+<p>I repeated the controlled decoder experiment with two seeds. For each of the two main models I have just one full AF run and one control. I don’t know how much those results would vary with a different start.</p>
+<p>At 3B I turned on radial projection partway through training. The hardware, number of copies and synchronization schedule also differed between AF and the control. I can’t tell how much of the final gap came from the feedback method alone.</p>
+<p>The hardest part for me is knowing when to trust the decoder. At <a href="#other-controls"><i>K</i> = 80</a>, its predictions lined up better with the gradients I measured than at ten, yet the model was worse at predicting text. I’d like to know whether giving the earliest layers more help would work better than asking every layer for feedback more often.</p>
+</section>
+<section id="conclusion"><h2>Conclusion</h2>
+<p><strong>Backpropagation can teach a neural network how to learn between backward passes.</strong> With Anticipated Feedback, I use one pass to teach several decoders. I replay those examples while the model moves on to new text.</p>
+<p>On AF-124M, I ran full backpropagation once every ten steps. After 10,000 steps, the <a href="#experiments">gap in prediction loss</a> was 20.05% with raw feedback and 6.24% with the decoder and replay. What surprised me most was that <a href="#sparse">the gap leveled off while both models kept learning</a>. Over the last 3,000 steps, loss fell 2.16% with AF and 2.06% with ordinary backpropagation.</p>
+<p>On the <a href="#throughput">7.79-billion-token run</a>, AF improved at every milestone. The gap was smallest at 40× (0.49%) and reached 5.09% at 100×.</p>
+<p>I trained all 52 layers of <a href="#planned">AF-3B</a> across 32 gaming GPUs, four per copy. Peak allocation stayed below 20 GiB on every card. After 3.04 billion tokens, prediction loss was 10.46% above backpropagation. I could also split one copy across four countries, though I ran the long experiment in one data center.</p>
+<p>I’m trading compute for decentralization. I estimate AF needed <a href="#supp-arithmetic">82% more compute per token at 124M and 13% more at 3B</a>. On <a href="#wall-clock">AF-124M</a>, I estimate 1.68× the throughput of one B200 on unique training steps. At 3B, four B300s running backpropagation finished sooner. How fast this works depends on the setup.</p>
+
+<p>Honestly, I still find it hard to believe what I saw at <a href="#sparse"><i>K</i> = 10</a> with the decoder and replay. I kept expecting the gap to grow again during those final 3,000 steps. It held steady there. On the longer run it did grow again. Maybe I’ve still got something wrong. If you spot it, I’d love to hear from you.</p>
+<p>How would the gap change if I trained a model the size of <a href="https://huggingface.co/Qwen/Qwen3.5-27B">Qwen3.5-27B</a> from scratch for hundreds of billions of tokens? I have no idea. That’s the experiment I’d love to see someone in the community try next.</p>
+<p>If this holds up at that scale, I think it could be huge for decentralization. <strong>Training large AI models could become something people do together, using hardware they already have at home.</strong> I’d much rather see that future than one where only a handful of companies get to train them.</p>
+</section>
+<section id="origin" aria-labelledby="origin-title">
+<h2 id="origin-title">Afterwords</h2>
+<p>This was a weekend project that lasted until Friday.</p>
+<p>On Saturday I was trying to figure out how to train just a small part of a neural network at a time. I’d been reading about how the brain learns. What caught my attention was how few neurons sometimes light up and how local the changes to their connections can be.</p>
+<p>Take a fruit fly. It can learn that a particular smell means there’s sugar nearby. Each side of its brain has a structure called the mushroom body with about 2,000 neurons called Kenyon cells. For any one smell, only a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4416108/">small fraction of them light up</a> <sup data-cite="owald">[14]</sup>.</p>
+<p>What really interested me was what changed when the fly learned something. In experiments where flies learned to avoid a smell, researchers could actually measure <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4674068/">specific connections getting weaker</a> <sup data-cite="hige">[15]</sup> in one part of that circuit.</p>
+<p>There’s evidence for <a href="https://www.nature.com/articles/s41598-025-21967-7">sparse activity in the human brain</a> <sup data-cite="tallman">[16]</sup> too. But which neurons fire and <a href="https://www.nature.com/articles/nature02617">which connections change</a> <sup data-cite="matsuzaki">[17]</sup> are two different questions. I kept coming back to the second one. When I learn something new, how many connections actually change?</p>
+<p>The brain almost certainly doesn’t run full backpropagation the way I do when training a neural network. Maybe some circuits do <a href="https://www.nature.com/articles/s41583-020-0277-3">something like it locally</a> <sup data-cite="lillicrap">[18]</sup>.</p>
+<p>So why do I need to propagate feedback through the entire artificial neural network on every training step?</p>
+<p>I’d been trying to figure out which neurons to train and how to pick them. I got stuck on that second part.</p>
+<p>Then, at the gym on Sunday, I had a different idea. <strong>Maybe backpropagation is actually a pretty good algorithm. Maybe I could just use it locally.</strong> What if each GPU ran backpropagation only through its own layers?</p>
+<p>There was one obvious problem. How would those layers know whether the model had gotten anything right or wrong?</p>
+<p>I kept thinking about dopamine, serotonin and other chemicals the brain uses to influence learning. Dopamine can act as a teaching signal, and the message can vary from one circuit to another <sup data-cite="hige">[15]</sup>. What caught my attention was that even neurons receiving the <a href="https://www.nature.com/articles/s41380-024-02608-3">same chemical signal</a> can respond to it very differently <sup data-cite="ozcete">[19]</sup>, depending on what’s happening locally.</p>
+<p>What if I could do something similar?</p>
+<p>Give every part of the neural network the same information about what the model got wrong and let each part figure out for itself what to change.</p>
+<p>So I tried it. And surprisingly, it worked. Just not quite as well as ordinary backpropagation.</p>
+<p>Then I thought, why not occasionally run backpropagation through the whole model and use the answers to teach each part how to interpret that shared signal a little better?</p>
+<p>That’s what I built the decoder to do. And if I saved those answers, I could let the decoder learn from them more than once. That’s replay.</p>
+<p>That’s how Anticipated Feedback was born.</p>
+<p>I liked the analogy with anticipation. Researchers have even recorded <a href="https://pubmed.ncbi.nlm.nih.gov/37280730/">a response in the human brain when an expected sound never came</a> <sup data-cite="cho">[20]</sup>. That’s a long way from saying the brain predicts how its connections should change.</p>
+<p>It was only after I got AF working with the decoder that I went looking to see if anyone had beaten me to it. I found <a href="#introduction">several papers</a> pointing in the same direction, but I couldn’t find anyone who’d done it quite this way.</p>
+<p>To be honest, when it worked, my first thought was that I’d made a mistake somewhere. So I spent another four days trying to break it. I wanted to see if it would keep learning over billions of tokens with <a href="#throughput">AF-124M</a> and if it would still work with a much larger model, <a href="#planned">AF-3B</a>. If you find something I missed, I’d love to hear about it.</p>
+<p>That was my six-day weekend.</p>
+<p>I still haven’t figured out how to train just a small part of the network at a time. Maybe next weekend.</p>
+</section>
+<section id="try"><h2>Try it yourself</h2>
+<p><strong>On one machine.</strong> My <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/examples/AnticipatedFeedback.py">300-line toy example</a> trains AF alongside ordinary backpropagation. Try both feedback intervals from the repository root.</p>
+<pre><code>python -m pip install -r requirements.txt
+python examples/AnticipatedFeedback.py --demo
+python examples/AnticipatedFeedback.py --demo --anchor-every 40</code></pre>
+<p>The CPU demo generates its own text. Watch for <code>exact</code> at step 10 or 40, then <code>replay</code> a step later. For one GPU, see the <a href="https://github.com/OndrejKuchta/backprop-occasionally/tree/main/examples#run-on-one-gpu">FineWeb instructions</a>.</p>
+<p><strong>Using Claude Code or Codex?</strong> Copy either prompt into your coding agent.</p>
+<p class="agent-prompt" data-label="Copy demo prompt">Clone <a href="https://github.com/OndrejKuchta/backprop-occasionally">https://github.com/OndrejKuchta/backprop-occasionally</a> into a new directory and work from the repository root. Create a virtual environment and install the dependencies from <code>requirements.txt</code>. Read <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/examples/README.md#try-it-on-a-cpu"><code>examples/README.md</code></a>. Run the 50-step CPU demo at K = 10 and K = 40. Show me the first <code>exact</code> and <code>replay</code> rows in each run. Using <code>examples/AnticipatedFeedback.py</code>, explain how the decoder keeps learning between exact measurements.</p>
+<p><strong>Across GPUs.</strong> Each GPU holds its own layers. <a href="#supp-examples">Configure the split</a>, data paths and host addresses, then launch one process per stage. See the <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/core/README.md#running">trainer README</a> and <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/core/sol/solnet.py">network code</a> in <code>core/</code>.</p>
+<p><strong>On RunPod.</strong> I’ve included <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/deploy/README.md">launch instructions for AF-124M and AF-3B</a>. You can preview how I split the model across 32 GPUs without renting any of them. The new launcher hasn’t been tested on a live cluster yet.</p>
+<pre><code>python deploy/cluster.py plan "$HOME/af-preview" --model 3b</code></pre>
+<p><strong>Try the network trainer locally.</strong> Two CPU processes play the parts of two GPUs.</p>
+<p class="agent-prompt" data-label="Copy network prompt">Clone <a href="https://github.com/OndrejKuchta/backprop-occasionally">https://github.com/OndrejKuchta/backprop-occasionally</a> into a new directory and work from the repository root. Create a virtual environment and install the dependencies from <code>requirements.txt</code>. Read <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/core/README.md"><code>core/README.md</code></a>. Run <code>python core/tools/local_run.py runs/network</code> on CPU. Check that both stages finished and compare the configuration IDs in their manifests. Show how to split the layers across two GPUs and set the feedback interval. Keep the test local.</p>
+</section>
+<section id="credits"><h2>Acknowledgments</h2>
+<p>Grok helped me explore a lot of ideas before I landed on the current version of Anticipated Feedback and its decoder. Some of those ideas were pretty crazy. That’s how Grok earned the nickname “Mad Scientist.”</p>
+<p>I also want to thank OpenAI Codex for helping me write this paper, review the experiments Grok ran and clean up the code.</p></section>
+<section id="references"><h2>References</h2>
+<ol>
+<li id="ref-schmidhuber">J. H. Schmidhuber. <a href="https://people.idsia.ch/~juergen/FKI-125-90ocr.pdf">Networks Adjusting Networks</a>. Technical Report FKI-125-90 (revised), Technische Universität München, 1990.</li>
+<li id="ref-synthetic-gradients">M. Jaderberg et al. <a href="https://proceedings.mlr.press/v70/jaderberg17a.html">Decoupled Neural Interfaces using Synthetic Gradients</a>. ICML, PMLR 70, 1627–1635, 2017.</li>
+<li id="ref-grape">P. Caillon, E. Fagnou, B. Delattre and A. Allauzen. <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2b1c608556ce011d3a3381fe0c527136-Abstract-Conference.html">Scaling Direct Feedback Learning with Jacobian Alignment Guarantees</a>. ICLR, 2026.</li>
+<li id="ref-proxyprop">W. S. Zihan, B. A. Yuan and G. Bellec. <a href="https://arxiv.org/abs/2610.23145">Local proxies for memory-efficient training</a>. arXiv:2610.23145, 2026.</li>
+<li id="ref-fineweb">G. Penedo et al. <a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale</a>. arXiv:2406.17557, 2024.</li>
+<li id="ref-diloco">A. Douillard et al. <a href="https://arxiv.org/abs/2311.08105">DiLoCo: Distributed Low-Communication Training of Language Models</a>. arXiv:2311.08105, 2023.</li>
+<li id="ref-gpipe">Y. Huang et al. <a href="https://arxiv.org/abs/1811.06965">GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism</a>. arXiv:1811.06965, 2018.</li>
+<li id="ref-lora">E. J. Hu et al. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. arXiv:2106.09685, 2021.</li>
+<li id="ref-dfa">A. Nøkland. <a href="https://proceedings.neurips.cc/paper_files/paper/2016/hash/d490d7b4576290fa60eb31b5fc917ad1-Abstract.html">Direct Feedback Alignment Provides Learning in Deep Neural Networks</a>. NeurIPS 29, 2016.</li>
+<li id="ref-highway-bp">E. Fagnou et al. <a href="https://arxiv.org/abs/2501.17086">Accelerated Training through Iterative Gradient Propagation Along the Residual Path</a>. ICLR, 2025.</li>
+<li id="ref-fsl-sage">S. Nair et al. <a href="https://proceedings.mlr.press/v267/nair25b.html">FSL-SAGE: Accelerating Federated Split Learning via Smashed Activation Gradient Estimation</a>. ICML, PMLR 267, 45507–45528, 2025.</li>
+<li id="ref-swarm">M. Ryabinin et al. <a href="https://arxiv.org/abs/2301.11913">SWARM Parallelism: Training Large Models Can Be Surprisingly Communication-Efficient</a>. arXiv:2301.11913, 2023.</li>
+<li id="ref-agora">G. Avraham et al. <a href="https://arxiv.org/abs/2607.13332">Agora: Collective and Permissionless Internet-Scale Pretraining of Large Language Models</a>. arXiv:2607.13332, 2026.</li>
+<li id="ref-owald">D. Owald et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4416108/">Activity of Defined Mushroom Body Output Neurons Underlies Learned Olfactory Behavior in Drosophila</a>. Neuron, 2015.</li>
+<li id="ref-hige">T. Hige et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4674068/">Heterosynaptic Plasticity Underlies Aversive Olfactory Learning in Drosophila</a>. Neuron, 2015.</li>
+<li id="ref-tallman">C. W. Tallman et al. <a href="https://pubmed.ncbi.nlm.nih.gov/41253898/">Neuronal allocation and sparse coding of episodic memories in the human hippocampus</a>. Scientific Reports 15, 40430, 2025. DOI 10.1038/s41598-025-21967-7.</li>
+<li id="ref-matsuzaki">M. Matsuzaki et al. <a href="https://www.nature.com/articles/nature02617">Structural basis of long-term potentiation in single dendritic spines</a>. Nature 429, 761–766, 2004.</li>
+<li id="ref-lillicrap">T. P. Lillicrap et al. <a href="https://www.nature.com/articles/s41583-020-0277-3">Backpropagation and the brain</a>. Nature Reviews Neuroscience 21, 335–346, 2020.</li>
+<li id="ref-ozcete">Ö. D. Özçete, A. Banerjee and P. S. Kaeser. <a href="https://www.nature.com/articles/s41380-024-02608-3">Mechanisms of neuromodulatory volume transmission</a>. Molecular Psychiatry 29, 3680–3693, 2024.</li>
+<li id="ref-cho">H. Cho et al. <a href="https://pubmed.ncbi.nlm.nih.gov/37280730/">Unexpected sound omissions are signaled in human posterior superior temporal gyrus: an intracranial study</a>. Cerebral Cortex 33, 8837–8848, 2023. DOI 10.1093/cercor/bhad155.</li>
+<li id="ref-tinystories">R. Eldan and Y. Li. <a href="https://arxiv.org/abs/2305.07759">TinyStories: How Small Can Language Models Be and Still Speak Coherent English?</a>. arXiv:2305.07759, 2023.</li>
+<li id="ref-subspace">S. Ramasinghe et al. <a href="https://arxiv.org/abs/2506.01260">Subspace Networks: Scaling Decentralized Training with Communication-Efficient Model Parallelism</a>. arXiv:2506.01260, 2025.</li>
+</ol>
+</section>
+<section id="appendix"><h2>Appendix · Experiments and results</h2>
+<p>Figures 2–5 follow the same 12-layer experiment. Figure 6 uses a separate 48-layer model. The two full training runs are in <a href="#results">Table 2</a>. Here I give the settings, controls and measurements behind each comparison.</p>
+<p><a href="#evidence">Setup</a> · <a href="#supp-intervals">Feedback intervals</a> · <a href="#supp-budgets">Decoder and replay</a> · <a href="#supp-copies">Distributed training</a> · <a href="#supp-cost">Efficiency</a> · <a href="#supp-finishing">Closing the gap</a> · <a href="#other-controls">Limitations</a> · <a href="#supp-comparisons">Related work</a></p>
+</section>
+<section id="evidence"><h2>Experimental setup</h2>
+<p><strong>How much text is 1×?</strong> I divide the number of training tokens by the number of parameters outside the token embedding table. For AF-124M, 1× is about 77.88 million tokens and 100× is 7.79 billion. For AF-3B, 1× is about 3.04 billion. I use these multiples to label checkpoints within each run.</p>
+<h3>AF-124M on one GPU</h3>
+<p>For Figures 2–5 I kept the hardware and data fixed while I varied the feedback. I ran each method on one H200, with four groups of three layers on the same card. I used no DiLoCo or artificial delay. The model had width 768, 16 channels per attention head and 116,473,728 parameters including embeddings.</p>
+<p>I ran each method twice. Within each seed (100 and 101), I started from the same weights and fed the model the same shuffled, non-overlapping windows of FineWeb text. With replay enabled, I kept the last 16 examples at each split and revisited three examples per step. Each step used 16 sequences of 1,024 tokens. After 10,000 steps each run had read 163.84 million tokens.</p>
+<p>I used BF16 and AdamW with betas 0.9 and 0.95 and weight decay 0.1. I warmed up the model learning rate for 100 steps, then held it at 0.001. The decoder learning rate was 0.0001. AF shared an eight-bit gradient every step and used four-bit feedback at the splits on anchor steps.</p>
+<p><strong>How I measured the gap.</strong> Every 250 steps I scored the same unseen text in bits per byte (BPB). Lower is better. I divided the two-seed mean loss by the corresponding backpropagation mean, subtracted one and multiplied by 100. The shaded bands show the range of the two runs. Figure 6 uses a separate <a href="#horizon">48-layer experiment</a> and shows one seed. In Figure 3 the mean gap went from 6.35% at step 7,000 to 6.24% at step 10,000. The 13 points in that window are repeated measurements of the same two seeds.</p>
+<section id="supp-evaluation"><h3>How much does the evaluation sample matter?</h3>
+<p>In a separate <a href="data/attention.json">one-seed comparison</a> with 64 channels per head and a one-step delay, I scored 250 held-out documents after 155.75 million targets. Backpropagation beat AF on all 250. I resampled the paired documents 10,000 times. The 95% interval for the difference was 0.07732 to 0.08350 BPB. That tells me how sensitive the result was to the choice of documents. It says little about what another training seed would do.</p></section>
+</section>
+<section id="supp-intervals"><h2>Feedback intervals</h2>
+<h3>Can the model catch up if I ask for feedback more often?</h3>
+<p>I started at <i>K</i> = 80 and kept it there through step 1,750. The next full backward pass came at step 1,760, then every ten steps. At the switch, mean loss was 1.7132 BPB, close to 1.7111 in the separate runs that stayed at 80.</p>
+<figure><img src="figures/af124-recovery.svg" alt="At 10,000 steps, the gap was 6.24% for fixed K10, 7.34% after moving from K80 to K10 and 25.14% for fixed K80."><figcaption><strong>Figure S1.</strong> For each seed I matched the starting weights and text order across schedules. The vertical line marks the change in schedule. <a href="data/af124-intervals.csv">Download the interval sweep</a>.</figcaption></figure>
+<p>By step 10,000 the gap was <strong>7.34%</strong>, compared with 25.14% if I stayed at 80 and 6.24% if I used ten from the start. The switch took 846 full backward passes instead of 1,000. I switched early, so I still don’t know how late I could intervene.</p>
+<section id="eleven"><h3>Why did forty steps look fine in another experiment?</h3>
+<p>With a decoder after each of the first eleven layers, I saw almost no difference at the last shared checkpoints. The two schedules differed by 0.00008 BPB after 155.7 million tokens for seed 100 and 0.00037 after 253.1 million for seed 101.</p>
+<figure><img src="figures/anchor-interval.svg" alt="Held-out loss falls for both anchor intervals. Seed 101 initially learns more slowly with K=40 and catches up by 253 million tokens."><figcaption><strong>Figure S2.</strong> I put a decoder after each of the first 11 layers. The dotted line marks the last point where I could compare both schedules on the same amount of text. Lower is better. <a href="data/anchor-interval.json">Download measurements</a>.</figcaption></figure>
+<p>Here I delayed four-bit feedback by one step and rotated three replay updates across eleven decoders. I used the corrected mixed-precision replay calculation. The schedule also differed from Figure 5. I can’t isolate the effect of the number of splits from these runs.</p></section>
+</section>
+<section id="supp-budgets"><h2>Decoder, replay and ProxyProp</h2>
+<h3>What if I spend the time saved on more steps?</h3>
+<p>I used the same <a href="data/af124-five-way.csv">five methods and two seeds</a> for three comparisons. What changes if I hold the amount of text, the training time or the estimated compute fixed?</p>
+<table><caption>Table S1. Mean validation BPB at each budget. Bold marks the lowest loss among the alternatives to ordinary backpropagation. Each column uses its own stopping rule.</caption><thead><tr><th>Method</th><th>10,000 steps</th><th>1,327 s</th><th>133 PFLOP</th></tr></thead><tbody>
+<tr><td>Backpropagation</td><td>1.3714</td><td>1.3726</td><td>1.3714</td></tr>
+<tr><td>AF with decoder + replay</td><td><strong>1.4569</strong></td><td>1.5944</td><td>1.5225</td></tr>
+<tr><td>AF with decoder</td><td>1.4677</td><td><strong>1.5337</strong></td><td><strong>1.4971</strong></td></tr>
+<tr><td>ProxyProp-style</td><td>1.4814</td><td>1.5451</td><td>1.5049</td></tr>
+<tr><td>AF-Raw</td><td>1.6463</td><td>1.6438</td><td>1.6280</td></tr>
+</tbody></table>
+<p>Backpropagation won all three comparisons on one GPU. Of the alternatives, AF with replay made the most of the text. Without replay I could afford more steps, and that version came closest to backpropagation at equal time and estimated compute. The <a href="data/af124-budgets.csv">earlier 1,300-second check</a> also put AF with replay ahead of AF-Raw. I use the common budget in Table S1 to compare all five methods.</p>
+<p>I used the smallest final budget across all ten runs, 1,327.43 seconds including evaluation or 133.03 quadrillion estimated floating-point operations. For each run I took the <a href="data/af124-matched.csv">last checkpoint within the limit</a>. I didn’t interpolate. Evaluation spacing and differences between machines affect the timing comparison.</p>
+<section id="supp-four-way"><h4>Earlier controls</h4>
+<p>The <a href="data/af124-four-way.json">earlier four-way comparison</a> left out the decoder without replay. My ProxyProp-style implementation matched activations every step, without anchors or replay. These results apply to that implementation.</p></section>
+<h3>48 layers · Depth pilot</h3>
+<p>I stopped a planned 20,000-step experiment after looking at the interim results. At <a href="data/af48-depth.csv">step 5,000</a>, the last point all runs reached, backpropagation scored 1.4401 BPB, AF with replay 1.5842, AF without replay 1.5865 and my ProxyProp-style version 1.6370. On each seed, AF beat activation matching with and without replay. They disagreed on whether replay helped.</p>
+<p>I used eight groups of six layers and reduced the width to 384. That changed the number of decoders and the size of each group as well as the depth. I wouldn’t attribute the larger separation to depth alone.</p>
+<section id="horizon"><h3>What happens if I change the direction of the feedback?</h3>
+<p>In a separate 48-layer experiment, I saw validation loss rise after it had been falling. I restarted both seeds from scratch with one change. At each of the seven splits, I removed the component of the predicted feedback parallel to the group’s output. I kept the decoder, replay and <i>K</i> = 10. Before projection, the gap on seed 101 at step 20,000 was 8.34%. With projection from the start it was 5.57%. Across both fresh seeds at that point, the gaps averaged 5.89% with AF and 13.15% with ProxyProp-style training.</p>
+<p><strong>Final shared evaluation at step 60,000.</strong> I compared validation loss after all three methods had seen the same amount of text. Across both seeds, the gap to backpropagation was <strong>6.77% for AF and 9.23% for my ProxyProp-style implementation.</strong> AF’s gap was 26.6% smaller. The <a href="data/af48-projected.csv">individual gaps</a> were 6.64% vs. 9.76% on seed 101 and 6.90% vs. 8.69% on seed 100, with AF listed first.</p>
+<p>Between 40,000 and 60,000 steps, AF’s lead over ProxyProp-style narrowed on both seeds. At their last evaluations, AF’s loss was 1.53% lower on seed 100 (60,750 steps) and 2.85% lower on seed 101 (60,000). Both controls reached 100,000 steps. The AF jobs stopped when checkpoint storage filled, so I have no matched comparison at 100,000.</p>
+</section>
+<section id="horizon-recovery"><h4>Could I recover a run already in progress?</h4>
+<p>I also went back to seed 101 at step 20,000 and turned on the same correction at all seven splits. At <a href="data/af48-recovery-101.csv">step 82,500</a>, AF scored 1.29903 BPB, ProxyProp-style scored 1.33089, and backpropagation scored 1.21149. AF’s loss was 2.39% lower than ProxyProp-style’s. I picked this checkpoint after seeing the original results, so I kept it separate from the two fresh runs.</p>
+<p>These comparisons measure quality at equal token counts. They leave out the extra compute for the decoders, replay and occasional backward passes.</p>
+</section>
+<section id="replay-test"><h3>What did replay buy me at <i>K</i> = 80?</h3>
+<p>I went back to the 12-layer model and made feedback much less frequent. In 5,500 steps at <i>K</i> = 80, I ran full backpropagation just 68 times. I tried the raw signal, a decoder that learned from each answer once, and a decoder that replayed old answers.</p>
+<figure><img src="figures/af124-k80.svg" alt="At 5,500 steps, loss was 36.5% above backpropagation with raw feedback, 28.3% above with the decoder and 24.6% above with replay."><figcaption><strong>Figure S3.</strong> I used separate backpropagation controls for this 5,500-step comparison. Shading spans seeds 100 and 101. The lower panel shows the gap at equal token counts. <a href="data/af124-feedback.json">Download measurements</a>.</figcaption></figure>
+<p>Loss fell from 1.9533 BPB with raw feedback to 1.8364 with the decoder and 1.7824 with replay. That’s <strong>8.7% below AF-Raw</strong>, though still 24.6% above backpropagation. Replay helped at <a href="#experiments">both intervals</a>, but the two experiments ran for different lengths of time.</p>
+</section>
+<section id="supp-corrections"><h3>Can I correct an update I’ve already made?</h3>
+<p>When the measured gradient arrives late, I still have the prediction I used for that batch. The correction at the split is <i>measured gradient − predicted gradient</i>. I apply that difference using the saved input. The model has moved on, so this needn’t reproduce the update I’d have made with immediate feedback.</p>
+<p>In a corrected one-seed run with 12 layers, width 160 and a one-step delay, this reduced the gap from 0.0384 to 0.0217 BPB. Correcting the embedding too gave 0.0251 BPB. I excluded the earlier implementation that mishandled delayed feedback. Figures 2–4 and 6 used immediate feedback.</p></section>
+</section>
+<section id="supp-copies"><h2>Distributed training</h2>
+<h3>What changed when I synchronized the copies less often?</h3>
+<p>I trained four copies on eight RTX 4090s, one pair in Romania and three in Illinois. With <i>K</i> = 10 and a one-step delay, doubling the interval between exchanges from 50 to 100 steps cut the time for 210 steps from 109.63 to 81.80 seconds. Loss on unseen text rose from 7.08645 to 7.27000 nats per token. I used one seed and <a href="data/replica-timing.json">excluded startup and offline evaluation</a>.</p>
+<section id="supp-messages"><h3>Which messages were worth compressing?</h3>
+<p>I put eight layers of a 24-layer model on each of three gaming GPUs in Romania, Czechia and Norway. Round trips took 26–55 milliseconds. I tried four message formats, then repeated the test on the same links with the sender limited to 100 Mbit/s.</p>
+<figure><img src="figures/link-speed.svg" alt="Eight-bit messages were fastest on the real links at 1.80 seconds per step. Hybrid precision won under the bandwidth cap at 4.41 seconds."><figcaption><strong>Figure S4.</strong> Median step time after warm-up, averaged across stages. Eight-bit and hybrid modes also reused slightly older vocabulary rows. I changed both the messages and their timing.</figcaption></figure>
+<p>Eight-bit messages roughly halved the forward traffic, from 67.1 to 33.9 MB per link per step. The hybrid kept unusually large values at higher precision and compressed the returning embedding gradients. It took 0.20 seconds longer on the original links but saved 2.46 seconds per step under the cap.</p>
+</section>
+<section id="supp-hardware"><h3>How far apart were the GPUs?</h3>
+<p>In a four-stage test, I simulated one step of delay on a single machine in Illinois. In a separate test I moved the middle eight layers of a billion-parameter model from Romania to North Carolina. With three RTX 4090s and eight microbatches, step time rose from 1.46 to 1.69 seconds. The fraction of time the GPUs were busy fell from 75% to 63%.</p>
+<p><strong>Mixing different GPUs.</strong> I split a billion-parameter model evenly across a 24 GB RTX 4090 in Iceland and two 32 GB RTX 5090s in Romania and Norway. With eight layers each, the cards were busy 55%, 39% and 45% of the time respectively, sampled every two seconds with <code>nvidia-smi</code>. I could assign more layers to faster cards, but I haven’t measured the benefit in this setup.</p>
+<h3>AF-3B · Memory and placement</h3>
+<p><strong>AF-3B memory test.</strong> Each layer has 36 query heads and 18 key/value heads, with 64 channels per head. In a separate 500-step rehearsal on four H200s in Iceland I trained on 4,096,000 targets, using eight sequences of 1,024 tokens per step, one per microbatch. I recomputed activations and kept replay on the CPU. With 16 sequences per step and two per microbatch, peak allocation rose to 24.04 GiB.</p>
+<p><strong>Four countries.</strong> Each copy processed eight sequences of 1,024 tokens per step. Median round trips between peers ranged from 23 to 82 milliseconds. The slowest worker took 433.47 seconds for 4,915,200 tokens (11,339 tokens/s). Stage checksums matched across copies at steps 50, 100 and 150. In Romania I measured 35,844 tokens/s over steps 25,701–32,000 using median worker timestamps. Both timings include DiLoCo exchanges. The four-country test covered warmup and the Romanian measurement came later in training.</p>
+<p><strong>Across the Atlantic.</strong> In an earlier run I restored the same step-200 checkpoint in two placements. Each of eight copies spanned four sites, including Illinois and Romania. I then repeated the run in Romania with streaming and lookahead enabled for the shared signal. Both used 32 RTX 4090s, 65,536 tokens per step, <i>K</i> = 40 and <i>H</i> = 200. I compared the longest worker time from step 210 to 390 in each placement (2.44 vs. 0.95 seconds per step, or 439.0 vs. 170.2 seconds in total). This window includes four full backward passes and ends before the step-400 exchange, which failed to complete across all stages in the transatlantic run. <a href="data/af3b-placement.csv">Download timing measurements</a>.</p>
+<p><strong>AF-3B at 1×.</strong> Both runs covered 46,400 steps of 65,536 tokens each, or 3,040,870,400 tokens. I used FP32 for the decoder backward pass from the start. The training guard stopped AF at steps 24,950 and 26,650. I resumed at 24,000 unchanged, then at 25,600 with radial projection for predictions at layers 12, 26 and 40. For Figure 9 I took the maximum PyTorch allocation reported for each stage across eight copies and all three training segments. Backpropagation resumed at steps 200 and 26,000 without a change to the algorithm.</p>
+<p><strong>AF-3B downloads.</strong> For evaluation, use the <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400">four stage weights</a>. To resume training, use the <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/af/step-046400">full AF checkpoint</a>. The <a href="https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/experiments/AF3B-1x/bp-diloco4-b300/step-046400">backpropagation checkpoint</a> is from the same step, 46,400.</p></section>
+</section>
+<section id="supp-cost"><h2>Training efficiency</h2>
+<h3>AF-124M · Early timing comparison</h3>
+<p>Over the first 2.33 billion tokens I measured 2.56 hours with AF against an estimated 3.96 hours for backpropagation. That’s 55% more text per hour over this window. The full run is in <a href="#wall-clock">Table 3</a>.</p>
+<figure><img src="figures/af124-timing.svg" alt="AF reached 2.33 billion tokens in 2.56 hours versus an estimated 3.96 hours for backpropagation. In a separate panel, AF training loss falls from about 10.9 to 4.2 nats per token."><figcaption><strong>Figure S5.</strong> Above, time to process the same amount of text. All 32 RTX 4090s were in one data center in Bucharest. Below, training loss sampled every ten steps before the eight copies combine their updates. The timing comparison covers the first 2.33 billion tokens. <a href="data/af124-timing.json">Timing and costs</a> · <a href="data/af124-curves.json">Training and evaluation data</a>.</figcaption></figure>
+<p>The 32 RTX 4090s in Figure S5 were in one data center in Bucharest. The B200 control ran in Nebraska. These two setups trained separately. The comparison measures how fast they processed the same text. It doesn’t measure a speedup across the Atlantic or time to the same validation loss.</p>
+<p>For AF-124M I counted 77,875,968 tokens as 1×. I started the AF clock when the last stage launched and included recovery time. For the B200 I added estimated evaluation time to logged training time. At the <a href="data/af124-timing.json">five matched checkpoints</a> the throughput ratio ranged from 1.21 to 1.78. The dip followed a 21-minute restart.</p>
+<p>Across a 130-second sample, GPU activity averaged 38.9%. It averaged 55.5% between stalls and 5.2% during them. Every 50 steps the copies synchronized and saved checkpoints. These activity readings measure time busy, not the fraction of peak arithmetic throughput.</p>
+<p>I counted matrix multiplications and attention operations. I estimated 1.48 billion operations per token for AF and 0.81 billion for backpropagation. Replay accounted for 26% of the AF total. The estimates exclude optimizer updates, normalization, message encoding and health checks.</p>
+<h3>AF-124M · Full training run</h3>
+<p>After a regression, I resumed AF-124M from step 44,700 with <a href="#horizon">radial projection</a> enabled only at stage 2. I changed the predicted feedback and left the measured gradients alone.</p>
+<p>I counted 59,400 unique steps covering 7,785,676,800 tokens. I reconstructed AF’s active time from progress reports sampled every 45–60 seconds because some per-step logs were lost during restarts. About 7.86 hours advanced unique steps and 3.73 hours repeated work after restores. Counting only unique steps gives about 275,015 tokens per second, 68% above backpropagation. Counting all active time gives about 186,515 versus 163,520 tokens per second. The repeated steps here are restart overhead, separate from decoder replay. At $0.89 per GPU-hour, the 7.86-hour reconstruction implies about $224 for 32 workers or $252 with four spares.</p>
+<p>AF paused for about 12.78 hours, including a 4.8-hour overnight stop, versus about 0.27 hours for backpropagation. Offline CPU evaluation is separate from training. Scoring the final checkpoint took another 93 seconds for AF and 726 seconds for backpropagation.</p>
+<h3>AF-3B · Measured times and single-card projection</h3>
+<p>The AF-3B clocks in Table 3 exclude provisioning and final archival. I reconstructed the backpropagation start and finish from synchronization logs and worker timers. Adding up the slowest worker’s time in each segment, including repeated steps, gives 25.05 active hours for AF and 15.81 for backpropagation.</p>
+<p><strong>Single-B300 projection.</strong> Excluding repeated steps, I measured 24.05 hours for AF and 15.81 hours for backpropagation on four B300s. Assuming throughput scales linearly, one B300 would take 63.24 hours for the same text, giving AF a projected 2.63× speedup. I didn’t run the single-card comparison. Across steps 33,450–46,350, the 32 RTX 4090s averaged 48.49% GPU utilization over complete training and synchronization cycles (761,971 samples).</p>
+<section id="supp-arithmetic"><h3>Why do the decoders cost proportionally less at 3B?</h3>
+<p>For one copy with 52 layers of width 2,304 and three decoders of width 1,024, I estimate 23.04 billion floating-point operations per target token with AF and 21.98 billion with AF-Raw. Removing the decoders and replay saves an estimated 4.6%. In the 12-layer comparison, the model and all three decoders had width 768 and the estimated saving was 36.3%.</p>
+<p>I used a context of 1,024 tokens, replay at all three splits and one anchor every ten steps. I held the costs of the model, output layer and anchors fixed within each pair. These estimates exclude optimizer updates, delayed corrections, checkpoint recomputation and network stalls.</p>
+<p>Those percentages tell me how much I’d save by removing the decoders and replay. To estimate the total overhead, I compared AF with ordinary backpropagation instead. At 124M, I counted 1.481 versus 0.812 billion operations per token (82% more). At 3B, I counted 23.04 versus 20.39 billion (13% more).</p></section>
+</section>
+<section id="supp-finishing"><h2>Closing the quality gap</h2>
+<h3>Where does 67% come from?</h3>
+<p>I took the same checkpoint from a 12-layer, width-160 model at 90% of a 645.8-million-token run. The gap to backpropagation was 0.0613 BPB. With exact feedback every step for the remaining text it fell to 0.0202 BPB. That’s a 67% reduction relative to the gap at the checkpoint, using <a href="data/finish.json">unrounded scores</a>. Continuing at <i>K</i> = 10 left a gap of 0.0678 BPB. This was one seed on a smaller model.</p>
+<p>I also tried a middle ground. For the last 20% I asked for exact feedback every two steps. That brought the final gap from 0.0678 to 0.0621 BPB, an 8.5% reduction against the unchanged schedule. I used one seed, a different starting point and a longer finish.</p>
+<section id="layer36"><h3>Could I predict the feedback from layer 36?</h3>
+<p>I split 48 layers into four groups of 12. Each run used 81.92 million FineWeb targets, seed 610 and one GPU. I measured prediction loss on the same 250 development documents every 500 steps. I also used those documents to choose layer 36.</p>
+<p>For the first 10,000 steps, I adjusted each decoder’s prediction using the optimizer’s recent updates, starting at step 201. I call that history correction. Then I tried four ways to finish. I could keep going, add masked supervision, send the measured gradient at layer 36 or predict it. The backbone and original decoder weights matched the history control at every check through step 10,000 in the predictor and masking runs.</p>
+<p>I trained a two-block predictor from step ten, using measured gradients and replay. From step 10,001, it used the output of layer 36 and the gradient at layer 48 to predict the message before the last 12 layers finished working backward. On 9,000 ordinary steps, one four-bit message replaced the three lower decoders’ predictions. The other 1,000 steps still used full backpropagation.</p>
+<table><caption>Table S2. AF-97M. Lower BPB is better. The last column averages the reduction in BPB against continued history correction over five evaluations from steps 18,000 to 20,000.</caption><thead><tr><th>Method</th><th>BPB at 20,000</th><th>Mean gain</th></tr></thead><tbody>
+<tr><td>Backpropagation</td><td>1.481236</td><td>—</td></tr>
+<tr><td>Measured layer 36</td><td>1.506596</td><td>+0.016019</td></tr>
+<tr><td>Predicted layer 36</td><td>1.518690</td><td>+0.004651</td></tr>
+<tr><td>History correction</td><td>1.523568</td><td>0</td></tr>
+<tr><td>History plus masking</td><td>1.524243</td><td>-0.000763</td></tr>
+<tr><td>Plain AF</td><td>1.536429</td><td>—</td></tr>
+</tbody></table>
+<p>The predictor trailed the history control at step 10,500 and beat it at the next 19 evaluations. Those are repeated checks on one run. At step 14,500 it recovered 37.4% of the gain from the measured message. At 20,000 it gained 0.004878 BPB against history, compared with 0.016971 for the measured message. That gives 28.7%. Against a different baseline, the whole recipe closed 32.1% of the gap between plain AF and backpropagation. <a href="data/af97-layer36.csv">Download the matched scores</a>.</p>
+<p>Masking didn’t help. On each anchor I randomly silenced half the token losses on average in two sequences and gave the decoders an extra training target at those positions. The model still received the full target.</p>
+<p>I also changed replay, history correction and compression when I switched to the predictor. I haven’t tried sending the raw four-bit gradient from layer 48 as a control. The predictor adds work, and I haven’t measured distributed speed or tested this variant at 3B.</p></section>
+<section id="layer36-check"><h3>Did the layer-36 predictor help on fresh seeds?</h3>
+<p>I repeated the 97M comparison on two fresh seeds and ran a four-stage TCP test with the original seed. Each pair saw the same text and had matching model weights at every check through step 10,000. Both versions trained the predictor in the background. Only one started using its predictions at step 10,001. I kept <i>K</i> = 10 and trained each model on 81.92 million targets. I didn’t run a new backpropagation control.</p>
+<table><caption>Table S3. AF-97M validation BPB at step 20,000. Gain is the history control’s loss minus the predictor’s. The last column averages that gain over the final five evaluations.</caption><thead><tr><th>Setup</th><th>Seed</th><th>History</th><th>Predictor</th><th>Gain</th><th>Mean gain</th></tr></thead><tbody>
+<tr><td>One GPU</td><td>611</td><td>1.530867</td><td>1.529603</td><td>0.001264</td><td>0.001387</td></tr>
+<tr><td>One GPU</td><td>612</td><td>1.530272</td><td>1.528471</td><td>0.001801</td><td>0.001975</td></tr>
+<tr><td>Four GPUs, TCP</td><td>610</td><td>1.534903</td><td>1.529162</td><td>0.005741</td><td>0.005438</td></tr>
+</tbody></table>
+<p>On both fresh seeds the predictor initially did worse. From step 13,000 onward it did better at every check. Its mean final gain was 0.001532 BPB, down from 0.004878 in the prototype. These are repeated measurements on the same 250 documents. <a href="data/af97-paired.csv">Download paired measurements</a>.</p>
+<p>The predictor won all eight checks after the switch in the TCP test. I reused seed 610, changed the learning rate schedule and ran both versions on one four-GPU machine. I can’t tell whether splitting the work helped. Both versions sent 20,000 shared gradients and 2,000 backward messages per link. The trainer logged 9.4% fewer bytes overall with the predictor, partly because ordinary feedback went from eight bits to four. I didn’t measure an isolated speedup.</p>
+<p><strong>AF-124M hypothesis.</strong> I haven’t run this experiment. If the predictor saved 0.0034 BPB at 100×, AF’s loss would fall from 1.20411 to about 1.2007 BPB. Against 1.14575 for backpropagation, that would take the gap from 5.09% to about 4.8%. Assuming gains of 0.0016 to 0.0061 BPB gives gaps of 4.95% to 4.56%. These are illustrative scenarios. I don’t know whether the gain transfers to a larger model or changes how fast the gap grows.</p></section>
+<h3>Could I just train a little longer?</h3>
+<p>It depends on the score I’m trying to reach. In <a href="data/replay.json">the replay experiment</a>, backpropagation reached 1.7993 BPB after 387 million tokens. Keeping the same AF schedule, I first beat that score at 581 million tokens. That took about 50% more text.</p>
+<p>Move the target just one checkpoint further, though, and the answer changes. Backpropagation reached 1.7843 BPB at 420 million tokens. AF never got there in the 646 million tokens I tried. I used one seed and scheduled both learning rates for the full run.</p>
+<p>In a separate one-seed run with roughly 124 million parameters, I gave both models extra text and used full backpropagation for both finishes. I tuned their learning rates separately. The gap went from 10.75% to 9.15%, 7.36% and 5.24% with 3%, 10% and 30% more text. That’s a different question from continuing AF alone.</p>
+</section>
+<section id="other-controls"><h2>Failure modes and limitations</h2>
+<h3>How long does a plateau last?</h3>
+<p>I’ve been fooled by a flat stretch before. In the 12-layer, width-160 replay experiment, the gap with replay was about 0.0433 BPB at both 100× and 120×. By 200× it had grown to 0.0678. I measured the plateau in Figure 3 over 3,000 steps. That observation alone can’t tell me what happens over billions of tokens.</p>
+<figure><img src="figures/replay.svg" alt="Across 646 million training tokens at width 160, replay improves on anchors alone but the backpropagation reference stays ahead."><figcaption><strong>Figure S6.</strong> Long-run comparison on FineWeb, twelve layers, width 160, seed 100. At 645.8 million tokens, the gaps to backpropagation were 0.0714 bits per byte with anchors alone and 0.0678 with replay. Replay’s early benefit diminished with longer training. <a href="data/replay.json">Download measurements</a>.</figcaption></figure>
+<section id="proxy-zoom"><h4>How did the 12-layer comparison end?</h4>
+<figure><img src="figures/af124-proxy-zoom.svg" alt="From step 7,000 to 10,000, the AF gap moved from 6.35% to 6.24%, and the ProxyProp-style gap moved from 7.89% to 8.02%."><figcaption><strong>Figure S7.</strong> Steps 7,000 to 10,000 of the 12-layer comparison. Each point compares mean validation loss across the same two seeds at equal token counts. <a href="data/af124-feedback.json">Download measurements</a>.</figcaption></figure>
+<p>From step 7,000 to step 10,000, AF stayed closer to backpropagation than my ProxyProp-style implementation at all 13 evaluations. Its gap went from 6.35% to 6.24%, while the gap for my ProxyProp-style version went from 7.89% to 8.02%.</p>
+<p>I’m cautious about reading a trend into these AF-124M curves. Over the last three consecutive windows of 2,000 steps, my ProxyProp-style implementation averaged gaps of 7.84%, 7.80% and 7.97%. AF with replay averaged 6.61%, 6.31% and 6.28%. The difference is clearer than the trend.</p>
+</section>
+<h3>Which results survived the reruns?</h3>
+<p>In an early reduced-precision calculation, rounding distorted the gradient I used to train the decoder. At width 256, fixing it moved validation loss from 1.7540 to 1.7494 BPB. Full precision gave 1.7452. Figure S2 uses the corrected calculation. I excluded earlier runs where immediate feedback left the replay buffer empty. In the 10,000-step comparison I checked that each replay buffer filled as the anchors arrived.</p>
+<p>In a separate decoder-width sweep, one run that had diverged finished after I limited the numerical perturbation per token. Another still failed. In some runs the first split became unstable only after thousands of steps.</p>
+<p><strong>Why I still check the predictions.</strong> In the last 250 steps of Figure 5, the decoder’s feedback pointed closer to the measured gradient at <i>K</i> = 80 than at <i>K</i> = 10. Mean cosine similarity at the anchors was 0.922 versus 0.584. Yet the model at 80 was much worse at predicting text. The two schedules sampled different steps, so I wouldn’t use that score alone to choose the interval.</p>
+<p>I kept the <a href="data/scaling.csv">94 historical scaling measurements</a> separate from the matched runs. Some predate the fixes, and some lack matched controls. In an earlier <a href="data/decoder-control.json">TinyStories comparison</a> <sup data-cite="tinystories">[21]</sup> the decoder also helped at equal tokens, but I only ran that matched comparison once.</p>
+</section>
+<section id="supp-comparisons"><h2>Additional comparisons with prior work</h2>
+<p>In the <a href="#related-work">GrAPE comparison</a> on WikiText-103, validation perplexity rose from 33.1 to 40.4 when calibration went from every epoch to every tenth epoch. Ordinary backpropagation scored 29.8 and Direct Feedback Alignment scored 52.0. Lower is better.</p>
+<p>In my <a href="#proxy-test">ProxyProp-style comparison</a> I trained the proxy to reproduce the final hidden state. They also <a href="https://arxiv.org/pdf/2610.23145#page=7">tested gradient targets</a> <sup data-cite="proxyprop">[4]</sup> in image classification. That took more memory without a clear accuracy gain. My comparison doesn’t cover every variant they tried.</p>
+<section id="supp-agora"><h3>How does this compare with Agora?</h3>
+<p><a href="https://arxiv.org/abs/2506.01260">Subspace Networks</a> <sup data-cite="subspace">[22]</sup> reduces the size of messages between stages. <a href="https://arxiv.org/pdf/2607.13332#page=35">Agora</a> <sup data-cite="agora">[13]</sup> used this technique to train Pluralis-8B, an 8.6-billion-parameter model, on 500 billion tokens over 40 days. Across the run, 330 distinct contributor nodes took part. About <a href="https://arxiv.org/pdf/2607.13332#page=37">61 were active at a time</a> once the fleet filled up, alongside <a href="https://arxiv.org/pdf/2607.13332#page=34">workers operated by Pluralis</a>. Each microbatch followed a <a href="https://arxiv.org/pdf/2607.13332#page=7">seven-stage pipeline with a reverse pass</a>.</p>
+<p>Agora keeps other batches moving while gradients travel back. Each stage still has to wait for the next stage’s gradient for that batch. The authors found that <a href="https://arxiv.org/pdf/2607.13332#page=17">network latency and GPU type limited throughput</a>. With more work per stage, they could hide more of that delay.</p>
+<p>With AF I still send activations forward and share the output gradient every step. On nine steps out of ten, the decoders can use that signal in parallel. I pay for those predictions in compute and accuracy. A direct speed comparison would require timing both methods on the same hardware and network to the same validation loss.</p>
+</section></section>
+<section id="supp-examples"><h4>Repository guide</h4>
+<p>For the network example in <a href="#try">Try it yourself</a>, run <code>python core/tools/mkcfg.py net</code> to inspect the defaults. In the trainer, <code>anc</code> sets the feedback interval I call <i>K</i> in the paper. The configuration key <code>K</code> counts layer groups. For four GPUs with three layers each, leave it at four.</p>
+<p>I’ve put the <a href="https://github.com/OndrejKuchta/backprop-occasionally/tree/main/experiments">experiment notes</a> and <a href="https://github.com/OndrejKuchta/backprop-occasionally/tree/main/docs/data">measurements</a> on GitHub. To rebuild the plots, install Matplotlib and run this command from the repository root.</p>
+<pre><code>python tools/plot_training.py</code></pre></section>
+</main>
+<footer><a href="README.md">Markdown</a> · <a href="backprop-occasionally.bib" download>Download BibTeX</a></footer>
+<dialog aria-labelledby="figure-label">
+  <form method="dialog"><span id="figure-label"></span><button autofocus>Close</button></form>
+  <div tabindex="0"><img alt=""></div>
+</dialog>
+<script>
+for (const agentPrompt of document.querySelectorAll('.agent-prompt')) {
+  const copyPrompt = document.createElement('button');
+  copyPrompt.className = 'copy-prompt';
+  const label = agentPrompt.dataset.label;
+  copyPrompt.textContent = label;
+  copyPrompt.setAttribute('aria-live', 'polite');
+  agentPrompt.previousElementSibling.append(copyPrompt);
+  let resetCopy;
+  copyPrompt.onclick = async () => {
+    clearTimeout(resetCopy);
+    try {
+      await navigator.clipboard.writeText(agentPrompt.textContent.trim());
+      copyPrompt.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(agentPrompt);
+      copyPrompt.textContent = 'Prompt selected. Copy manually.';
+    }
+    resetCopy = setTimeout(() => { copyPrompt.textContent = label; }, 3500);
+  };
+}
+const viewer = document.querySelector('dialog');
+if (viewer.showModal) {
+  const zoomImage = viewer.querySelector('img');
+  const pane = viewer.querySelector('div');
+  const size = document.createElement('button');
+  size.type = 'button';
+  size.className = 'size';
+  viewer.querySelector('form button').before(size);
+  function setZoom(expanded) {
+    zoomImage.style.setProperty('--zoom',expanded ? '760px' : '100%');
+    size.textContent = expanded ? 'Fit' : 'Enlarge';
+    pane.scrollTo(0,0);
+  }
+  size.onclick = () => setZoom(size.textContent === 'Enlarge');
+  for (const figure of document.querySelectorAll('figure')) {
+    const graphic = figure.querySelector('img,svg');
+    const label = figure.querySelector('figcaption strong').textContent.slice(0,-1);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Enlarge ' + label + '. ' + (graphic.alt || graphic.querySelector('desc').textContent));
+    graphic.before(button);
+    button.append(graphic);
+    button.addEventListener('click', () => {
+      zoomImage.src = graphic.currentSrc || 'figures/feedback.svg';
+      zoomImage.alt = graphic.alt || graphic.querySelector('desc').textContent;
+      viewer.querySelector('span').textContent = label;
+      viewer.showModal();
+      setZoom(true);
+    });
+  }
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+}
+// Keep the full set of destinations reachable after the opening menu scrolls away.
+const openingMenu = document.querySelector('nav');
+const reader = document.createElement('div');
+reader.className = 'reader';
+reader.hidden = true;
+reader.innerHTML = '<div><button type="button" aria-controls="contents" aria-expanded="false"><span></span></button><a href="#top">Top ↑</a></div><aside id="contents" aria-label="Contents" hidden></aside><i aria-hidden="true"></i>';
+document.body.append(reader);
+const contents = reader.querySelector('aside');
+const picker = reader.querySelector('button');
+const currentTitle = picker.querySelector('span');
+const progress = reader.querySelector('i');
+const chapters = Array.from(document.querySelectorAll('main > section[id]'));
+const sections = [];
+const shortTitles = {
+  learning: 'Teaching the decoder', interval: 'Feedback frequency',
+  network: 'Across the internet', results: 'Main results',
+  throughput: 'AF-124M', planned: 'AF-3B', finish: 'Closing the gap',
+  appendix: 'Appendix', 'supp-comparisons': 'More comparisons',
+  'supp-budgets': 'Decoder and replay', 'other-controls': 'Failure modes'
+};
+function entry(target, title, number, parent) {
+  const link = document.createElement('a');
+  link.href = '#' + target.id;
+  if (number) {
+    const prefix = document.createElement('b');
+    prefix.textContent = number + ' ';
+    link.append(prefix);
+  }
+  link.append(title);
+  parent.append(link);
+  sections.push({target, title, link});
+}
+function expand(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+}
+let chapter = 0;
+for (const section of chapters) {
+  const numbered = section.matches('#introduction, #introduction ~ section:not(#origin, #origin ~ section)');
+  const number = numbered ? String(++chapter) : '';
+  if (number) section.querySelector('h2').dataset.number = number;
+  const row = document.createElement('div');
+  if (section.matches('#origin,#appendix')) row.className = 'break';
+  contents.append(row);
+  const title = shortTitles[section.id] || section.querySelector('h2,h3,h4').textContent.trim();
+  entry(section, title, number, row);
+  const children = section.id === 'appendix' ? chapters.slice(chapters.indexOf(section)+1) : Array.from(section.querySelectorAll('h3'));
+  if (!children.length) continue;
+  const toggle = document.createElement('button');
+  const list = document.createElement('ul');
+  list.id = 'contents-' + section.id;
+  toggle.type = 'button';
+  toggle.setAttribute('aria-label',title + ' subsections');
+  toggle.setAttribute('aria-controls',list.id);
+  toggle.onclick = () => expand(toggle, list.hidden);
+  row.append(toggle);
+  contents.append(list);
+  expand(toggle, false);
+  children.forEach((child,i) => {
+    const item = document.createElement('li');
+    list.append(item);
+    const target = child.parentElement !== section && child.parentElement.id && child.parentElement.firstElementChild === child ? child.parentElement : child;
+    if (!target.id) target.id = section.id + '-part-' + (i+1);
+    const label = shortTitles[target.id] || (child.matches('section') ? child.querySelector('h2,h4') : child).textContent.trim();
+    let subnumber = number ? number + '.' + (i+1) : '';
+    if (section.id === 'appendix' && child.querySelector('h2')) {
+      subnumber = String.fromCharCode(65+i);
+      child.querySelector('h2').dataset.number = subnumber;
+      child.querySelectorAll('h3').forEach((heading,j) => {
+        heading.dataset.number = subnumber + '.' + (j+1);
+        if (heading.children.length) {
+          const label = document.createElement('span');
+          label.append(...heading.childNodes);
+          heading.append(label);
+        }
+      });
+    } else if (subnumber) child.dataset.number = subnumber;
+    entry(target, label, subnumber, item);
+  });
+  if (section.id === 'appendix') break;
+}
+let active;
+const paperParts = document.querySelectorAll('body > :is(header,nav,main,footer)');
+function syncMenu() {
+  const modal = !contents.hidden && getComputedStyle(reader).getPropertyValue('--mobile-menu').trim() === '1';
+  reader.classList.toggle('menu-open', modal);
+  for (const part of paperParts) part.inert = modal;
+  if (modal) {
+    reader.setAttribute('role','dialog');
+    reader.setAttribute('aria-modal','true');
+    reader.setAttribute('aria-label','Table of contents');
+  } else {
+    reader.removeAttribute('role');
+    reader.removeAttribute('aria-modal');
+    reader.removeAttribute('aria-label');
+  }
+  currentTitle.textContent = modal ? 'Close menu' : active.title;
+  picker.setAttribute('aria-label',modal ? 'Close menu' : 'Contents · ' + active.title);
+}
+function closeMenu() {
+  if (contents.hidden) return;
+  expand(picker,false);
+  syncMenu();
+}
+picker.onclick = () => {
+  if (!contents.hidden) return closeMenu();
+  expand(picker,true);
+  syncMenu();
+  picker.focus({preventScroll:true});
+  const row = active.link.closest('ul')?.previousElementSibling || active.link.parentElement;
+  for (const toggle of contents.querySelectorAll('button')) expand(toggle, toggle.parentElement === row);
+  contents.scrollTop = active.link.offsetTop + 60 < contents.clientHeight ? 0 : active.link.offsetTop - contents.clientHeight * .35;
+};
+document.addEventListener('click', event => {
+  if (!reader.contains(event.target) || event.target.closest('a')) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (!contents.hidden && event.key === 'Escape') {
+    closeMenu();
+    picker.focus({preventScroll:true});
+  }
+});
+reader.addEventListener('focusout', event => {
+  if (event.relatedTarget && !reader.contains(event.relatedTarget)) closeMenu();
+});
+let pending = false;
+function updateReader() {
+  pending = false;
+  if (reader.classList.contains('menu-open')) return;
+  reader.hidden = openingMenu.getBoundingClientRect().bottom > 0;
+  if (reader.hidden) { closeMenu(); return; }
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const fraction = Math.max(0, Math.min(1, scrollY / Math.max(1, distance)));
+  let index = sections.length - 1;
+  if (distance - scrollY > 1) {
+    while (index > 0 && sections[index].target.getBoundingClientRect().top > 64) index--;
+  }
+  if (active !== sections[index]) {
+    active?.link.removeAttribute('aria-current');
+    active = sections[index];
+    active.link.setAttribute('aria-current','location');
+    currentTitle.textContent = active.title;
+    picker.setAttribute('aria-label','Contents · ' + active.title);
+  }
+  progress.style.transform = 'scaleX(' + fraction + ')';
+}
+function scheduleReader() {
+  if (!pending) requestAnimationFrame(updateReader);
+  pending = true;
+}
+window.addEventListener('scroll', scheduleReader, {passive:true});
+window.addEventListener('resize', () => {
+  if (!contents.hidden) syncMenu();
+  scheduleReader();
+});
+window.addEventListener('hashchange', closeMenu);
+window.addEventListener('pagehide', closeMenu);
+window.addEventListener('pageshow', scheduleReader);
+scheduleReader();
+</script>
+</body></html>

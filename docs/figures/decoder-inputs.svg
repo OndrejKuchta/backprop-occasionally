@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-labelledby="title desc">
+<title id="title">A closer look at one decoder</title><desc id="desc">The output at layer 2 and the shared error signal determine the estimated gradient at the first boundary.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#234fa2"/></marker></defs>
+<rect width="680" height="270" rx="12" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif">
+<rect x="18" y="18" width="290" height="68" rx="6" fill="#e2edff"/>
+<rect x="372" y="18" width="290" height="68" rx="6" fill="#e2edff"/>
+<text x="163" y="46" text-anchor="middle" font-size="20" fill="#234fa2" font-weight="650">From layer 2</text>
+<text x="163" y="70" text-anchor="middle" font-size="17" fill="#17243a" font-weight="500">What my layers produced</text>
+<text x="517" y="46" text-anchor="middle" font-size="20" fill="#234fa2" font-weight="650">From layer 4</text>
+<text x="517" y="70" text-anchor="middle" font-size="17" fill="#17243a" font-weight="500">How the prediction was off</text>
+<path d="M163 86V105H283V125" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M517 86V105H397V125" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="208" y="128" width="264" height="48" rx="6" fill="#234fa2"/>
+<text x="340" y="159" text-anchor="middle" font-size="20" fill="white" font-weight="650">Decoder at the split</text>
+<path d="M340 176V201" stroke="#234fa2" fill="none" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="106" y="204" width="468" height="48" rx="6" fill="#dcefea"/>
+<text x="340" y="235" text-anchor="middle" font-size="20" fill="#11675e" font-weight="650">Estimated gradient at layer 2</text></g>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-labelledby="title desc">
+<title id="title">Layer placement and peak memory</title><desc id="desc">Each stripe is one layer. Peak allocated memory is the maximum for each stage across eight model copies in the full training run.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#234fa2"/></marker></defs>
+<rect width="680" height="210" rx="12" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif">
+<text x="24" y="34" text-anchor="start" font-size="21" fill="#17243a" font-weight="650">AF-3B  ·  52 layers on four RTX 4090s</text>
+<text x="99" y="77" text-anchor="middle" font-size="18" fill="#234fa2" font-weight="650">GPU A</text>
+<text x="99" y="161" text-anchor="middle" font-size="18" fill="#17243a" font-weight="600">12 layers</text>
+<text x="99" y="189" text-anchor="middle" font-size="17" fill="#4e6076" font-weight="500">18.11 GiB</text>
+<rect x="28" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="40" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="52" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="64" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="76" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="88" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="100" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="112" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="124" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="136" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="148" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="160" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<text x="255" y="77" text-anchor="middle" font-size="18" fill="#11675e" font-weight="650">GPU B</text>
+<text x="255" y="161" text-anchor="middle" font-size="18" fill="#17243a" font-weight="600">14 layers</text>
+<text x="255" y="189" text-anchor="middle" font-size="17" fill="#4e6076" font-weight="500">18.97 GiB</text>
+<rect x="172" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="184" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="196" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="208" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="220" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="232" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="244" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="256" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="268" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="280" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="292" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="304" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="316" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="328" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<text x="423" y="77" text-anchor="middle" font-size="18" fill="#234fa2" font-weight="650">GPU C</text>
+<text x="423" y="161" text-anchor="middle" font-size="18" fill="#17243a" font-weight="600">14 layers</text>
+<text x="423" y="189" text-anchor="middle" font-size="17" fill="#4e6076" font-weight="500">18.97 GiB</text>
+<rect x="340" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="352" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="364" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="376" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="388" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="400" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="412" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="424" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="436" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="448" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="460" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="472" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="484" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<rect x="496" y="92" width="10" height="42" rx="2" fill="#234fa2"/>
+<text x="579" y="77" text-anchor="middle" font-size="18" fill="#11675e" font-weight="650">GPU D</text>
+<text x="579" y="161" text-anchor="middle" font-size="18" fill="#17243a" font-weight="600">12 layers</text>
+<text x="579" y="189" text-anchor="middle" font-size="17" fill="#4e6076" font-weight="500">19.09 GiB</text>
+<rect x="508" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="520" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="532" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="544" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="556" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="568" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="580" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="592" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="604" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="616" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="628" y="92" width="10" height="42" rx="2" fill="#11675e"/>
+<rect x="640" y="92" width="10" height="42" rx="2" fill="#11675e"/></g>
+</svg>

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use Anticipated Feedback in your research, please cite this software."
+message: "If you use Anticipated Feedback in your research, please cite the paper."
 type: software
 title: "Backprop, Occasionally: Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback"
 authors:
@@ -7,3 +7,11 @@ authors:
     family-names: Kuchta
 repository-code: "https://github.com/OndrejKuchta/backprop-occasionally"
 license: MIT
+preferred-citation:
+  type: generic
+  title: "Backprop, Occasionally: Training One Large Model on Gaming GPUs Across the Internet with Anticipated Feedback"
+  authors:
+    - given-names: Ondrej
+      family-names: Kuchta
+  year: 2026
+  url: "https://ondrejkuchta.github.io/backprop-occasionally/"

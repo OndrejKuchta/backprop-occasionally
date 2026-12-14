@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="afTitle afDesc">
+<title id="afTitle">One model on four GPUs</title><desc id="afDesc">A, B, C and D each hold three consecutive layers. D shares an error signal with the three decoders, which send local gradients through their own layers.</desc>
+<defs><marker id="aff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#30445b"/></marker><marker id="afb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#2454a6"/></marker><marker id="afa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#a34816"/></marker></defs>
+<rect width="720" height="300" rx="14" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="18" fill="#17243a">
+<text x="360" y="33" font-size="19" font-weight="650" fill="#30445b">Forward pass</text>
+<rect x="26" y="54" width="140" height="76" rx="9" fill="white" stroke="#99aec7" stroke-width="1.5"/>
+<text x="96" y="84" font-size="21" font-weight="700" fill="#17243a">GPU A</text>
+<text x="96" y="112" font-size="18" font-weight="500" fill="#17243a">Layers 1–3</text>
+<path d="M167 92h32" fill="none" stroke="#30445b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aff)"/>
+<rect x="26" y="175" width="140" height="46" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="96" y="204" font-size="18" font-weight="650" fill="#2454a6">Decoder A</text>
+<path d="M96 175V134" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#afb)"/>
+<rect x="202" y="54" width="140" height="76" rx="9" fill="white" stroke="#99aec7" stroke-width="1.5"/>
+<text x="272" y="84" font-size="21" font-weight="700" fill="#17243a">GPU B</text>
+<text x="272" y="112" font-size="18" font-weight="500" fill="#17243a">Layers 4–6</text>
+<path d="M343 92h32" fill="none" stroke="#30445b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aff)"/>
+<rect x="202" y="175" width="140" height="46" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="272" y="204" font-size="18" font-weight="650" fill="#2454a6">Decoder B</text>
+<path d="M272 175V134" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#afb)"/>
+<rect x="378" y="54" width="140" height="76" rx="9" fill="white" stroke="#99aec7" stroke-width="1.5"/>
+<text x="448" y="84" font-size="21" font-weight="700" fill="#17243a">GPU C</text>
+<text x="448" y="112" font-size="18" font-weight="500" fill="#17243a">Layers 7–9</text>
+<path d="M519 92h32" fill="none" stroke="#30445b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aff)"/>
+<rect x="378" y="175" width="140" height="46" rx="9" fill="#e2edff" stroke="#86a8df" stroke-width="1.5"/>
+<text x="448" y="204" font-size="18" font-weight="650" fill="#2454a6">Decoder C</text>
+<path d="M448 175V134" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#afb)"/>
+<rect x="554" y="54" width="140" height="76" rx="9" fill="white" stroke="#99aec7" stroke-width="1.5"/>
+<text x="624" y="84" font-size="21" font-weight="700" fill="#17243a">GPU D</text>
+<text x="624" y="112" font-size="18" font-weight="500" fill="#17243a">Layers 10–12</text>
+<path d="M624 131V253H96V225" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#afb)"/>
+<path d="M272 253V225" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#afb)"/>
+<path d="M448 253V225" fill="none" stroke="#2454a6" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#afb)"/>
+<text x="360" y="283" font-size="19" font-weight="650" fill="#2454a6">One shared error signal</text>
+</g></svg>

@@ -1,6 +1,5 @@
 # Backprop, Occasionally.
 
-<!-- Enable after Pages is live: [Read the paper](https://ondrejkuchta.github.io/backprop-occasionally/) · [Download PDF](https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.pdf) · -->
 [Try it yourself](#try-it-yourself) · [Training code](core/README.md#running) · [Results](experiments/README.md) · [Hugging Face weights](#models)
 
 **Anticipated Feedback (AF) lets different parts of a large language model learn in parallel without waiting for full backpropagation on every step.** I can train a model too big for one gaming GPU by splitting it across several, even when they’re thousands of kilometers apart and connected over the internet.
@@ -54,6 +53,10 @@ Try adding `--anchor-every 40` or `--no-replay`.
 | Score a checkpoint yourself | [Evaluation guide](core/README.md#evaluation) |
 
 You can check the reported gaps without installing PyTorch. Run `python3 experiments/check_results.py` from the repository root.
+
+## Citation
+
+Ondrej Kuchta. *Backprop, Occasionally.* 2026. [BibTeX](docs/backprop-occasionally.bib)
 
 ## License
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 245" role="img" aria-labelledby="title desc">
+<title id="title">How message format affects step time</title><desc id="desc">Bars share a zero baseline and scale. The fastest format changes when bandwidth is capped.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#234fa2"/></marker></defs>
+<rect width="680" height="245" rx="12" fill="#f4f7fb"/>
+<g font-family="system-ui,sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="20" fill="#17243a" font-weight="650">Seconds per training step</text>
+<text x="658" y="32" text-anchor="end" font-size="16" fill="#4e6076" font-weight="500">Shorter is faster</text>
+<text x="22" y="72" font-size="17" fill="#234fa2" font-weight="650">Real links</text>
+<text x="22" y="106" font-size="18" fill="#17243a">Eight-bit</text>
+<rect x="117" y="91" width="18.00" height="18" rx="3" fill="#234fa2"/>
+<text x="142.00" y="106" font-size="16" fill="#234fa2" font-weight="650">1.80</text>
+<text x="22" y="145" font-size="18" fill="#17243a">Hybrid</text>
+<rect x="117" y="130" width="20.00" height="18" rx="3" fill="#234fa2"/>
+<text x="144.00" y="145" font-size="16" fill="#234fa2" font-weight="650">2.00</text>
+<text x="22" y="184" font-size="18" fill="#17243a">Original</text>
+<rect x="117" y="169" width="30.70" height="18" rx="3" fill="#234fa2"/>
+<text x="154.70" y="184" font-size="16" fill="#234fa2" font-weight="650">3.07</text>
+<text x="22" y="223" font-size="18" fill="#17243a">Lossless</text>
+<rect x="117" y="208" width="31.20" height="18" rx="3" fill="#234fa2"/>
+<text x="155.20" y="223" font-size="16" fill="#234fa2" font-weight="650">3.12</text>
+<text x="352" y="72" font-size="17" fill="#11675e" font-weight="650">Limited to 100 Mbit/s</text>
+<text x="352" y="106" font-size="18" fill="#17243a">Hybrid</text>
+<rect x="447" y="91" width="44.10" height="18" rx="3" fill="#11675e"/>
+<text x="498.10" y="106" font-size="16" fill="#11675e" font-weight="650">4.41</text>
+<text x="352" y="145" font-size="18" fill="#17243a">Eight-bit</text>
+<rect x="447" y="130" width="68.70" height="18" rx="3" fill="#11675e"/>
+<text x="522.70" y="145" font-size="16" fill="#11675e" font-weight="650">6.87</text>
+<text x="352" y="184" font-size="18" fill="#17243a">Lossless</text>
+<rect x="447" y="169" width="114.20" height="18" rx="3" fill="#11675e"/>
+<text x="568.20" y="184" font-size="16" fill="#11675e" font-weight="650">11.42</text>
+<text x="352" y="223" font-size="18" fill="#17243a">Original</text>
+<rect x="447" y="208" width="158.60" height="18" rx="3" fill="#11675e"/>
+<text x="612.60" y="223" font-size="16" fill="#11675e" font-weight="650">15.86</text>
+</g>
+</svg>

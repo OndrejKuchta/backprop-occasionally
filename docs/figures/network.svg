@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="302" viewBox="0 0 640 302" role="img" aria-labelledby="t d">
+<title id="t">One model split across three RTX 4090 graphics cards</title><desc id="d">Two cards were in Romania and one was in North Carolina. The first eight layers ran in Romania, the next eight in North Carolina, and the final eight back in Romania. The forward path crossed the Atlantic twice.</desc>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l7 3.5L1 8" stroke="#315bad" stroke-width="2" fill="none"/></marker></defs>
+<rect width="640" height="302" rx="12" fill="#f3f6fa"/>
+<g font-family="system-ui,sans-serif" fill="#17243a">
+<text x="24" y="38" font-size="21" font-weight="600">Where the layers ran</text>
+<text x="24" y="65" font-size="15">One billion parameters across three RTX 4090 gaming cards</text>
+<rect x="22" y="83" width="249" height="197" rx="8" fill="#e3ebfa"/><rect x="369" y="83" width="249" height="197" rx="8" fill="#e0f0ee"/>
+<g text-anchor="middle" font-weight="600" font-size="18"><text x="146" y="112">Romania</text><text x="493" y="112">North Carolina, USA</text></g>
+<g fill="#fff" stroke="#a9bace"><rect x="39" y="126" width="190" height="55" rx="6"/><rect x="39" y="210" width="190" height="55" rx="6"/><rect x="411" y="167" width="190" height="55" rx="6"/></g>
+<g text-anchor="middle" font-size="17"><text x="134" y="149">First card</text><text x="506" y="190">Second card</text><text x="134" y="233">Third card</text></g>
+<g text-anchor="middle" font-size="14" fill="#45576d"><text x="134" y="169">Layers 1–8</text><text x="506" y="211">Layers 9–16</text><text x="134" y="254">Layers 17–24</text></g>
+<g fill="none" stroke="#315bad" stroke-width="2.5" marker-end="url(#tip)"><path d="M230 153C313 153 322 181 405 181"/><path d="M409 207C323 207 312 237 234 237"/></g>
+<text x="320" y="198" font-size="14" text-anchor="middle" fill="#38547d">Atlantic</text></g></svg>
