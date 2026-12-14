@@ -10,10 +10,10 @@ select{padding:8px 12px;border:1px solid #c1cbc8;border-radius:7px;font:inherit;
 .flex{display:flex;gap:14px;align-items:center;flex-wrap:wrap}svg{width:100%;display:block;overflow:visible}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #e5ebe8;padding:9px 6px}
 th{color:#52656c;font-size:13px}td:first-child,th:first-child{text-align:left}.wide{overflow:auto}.key{display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:6px}
-#legend{margin:18px 0 5px;font-size:14px}.plot{min-width:560px}a{color:#17645d}
+#legend{margin:18px 0 5px;font-size:14px}a{color:#17645d}
 @media(max-width:625px){main{padding:22px 12px}section{padding:14px 12px}.flex{gap:5px}}
 </style>
-<main><p><a href="../../README.md">← Repository guide</a> · <a href="../../examples/README.md">Run the example</a></p><header>ANTICIPATED FEEDBACK &nbsp; / &nbsp; FINEWEB &nbsp; / &nbsp; SEED 42</header>
+<main><p><a href="https://github.com/OndrejKuchta/backprop-occasionally">← Repository guide</a> · <a href="https://github.com/OndrejKuchta/backprop-occasionally/blob/main/examples/README.md">Run the example</a></p><header>ANTICIPATED FEEDBACK &nbsp; / &nbsp; FINEWEB &nbsp; / &nbsp; SEED&nbsp;42</header>
 <h1>How does the gap to backprop change?</h1>
 <p>Both models read the same text and start from the same weights. The lower blocks update every step. Every 10th, 20th or 40th step they receive the exact gradient. Between anchors they use the decoder’s prediction.</p>
 <section>
@@ -40,13 +40,15 @@ get('legend').innerHTML=lines.map(z=>'<span><i class="key" style="border-color:'
 const ys=lines.flatMap(z=>z.pts.map(p=>p[1])),maxX=group==='M2'?20000:41420;
 let lo=Math.min(...ys),hi=Math.max(...ys);if(m>=3)lo=Math.min(0,lo);
 let pad=Math.max((hi-lo)*.09,.0005);lo-=pad;hi+=pad;
-const X=x=>80+x/maxX*786,Y=y=>297-270*(y-lo)/(hi-lo);
+const width=Math.max(300,Math.round(get('plot').clientWidth)),right=width-24;
+get('plot').setAttribute('viewBox','0 0 '+width+' 357');
+const X=x=>80+x/maxX*(right-80),Y=y=>297-270*(y-lo)/(hi-lo);
 let html='';
 const label=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" font-size="13" text-anchor="'+a+'" fill="#44565c">'+s+'</text>';
-for(let i=0;i<=5;i++){let y=lo+(hi-lo)*i/5;html+='<path d="M80 '+Y(y)+' H866" stroke="#e5ebe8"/>'+label(69,Y(y)+5,y.toFixed(3),'end')}
-if(m===3)html+='<path d="M80 '+Y(0)+' H866" stroke="#728183" stroke-dasharray="3 4"/>';
-for(let i=0;i<=maxX;i+=5000)html+=label(X(i),321,i?i/1000+'k':'0');
-html+=label(468,350,'Training step')+label(80,14,m<4?'Nats per token':'Relative squared error','start');
+for(let i=0;i<=5;i++){let y=lo+(hi-lo)*i/5;html+='<path d="M80 '+Y(y)+' H'+right+'" stroke="#e5ebe8"/>'+label(69,Y(y)+5,y.toFixed(3),'end')}
+if(m===3)html+='<path d="M80 '+Y(0)+' H'+right+'" stroke="#728183" stroke-dasharray="3 4"/>';
+for(let i=0;i<=maxX;i+=(width<540 && maxX>20000 ? 10000 : 5000))html+=label(X(i),321,i?i/1000+'k':'0');
+html+=label((80+right)/2,350,'Training step')+label(80,14,m<4?'Nats per token':'Relative squared error','start');
 for(const z of lines){
  html+='<polyline fill="none" stroke="'+z.color+'" stroke-linejoin="round" stroke-width="'+(kind==='rows'?1.7:3)+'" stroke-dasharray="'+(z.dash?'7 4':'none')+'" points="'+z.pts.map(([x,y])=>[X(x),Y(y)].join(',')).join(' ')+'"/>';
  for(const [x,y] of z.pts)html+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(kind==='rows'?2:4.6)+'" fill="'+z.color+'"><title>'+z.label+' · step '+x+' · '+y.toFixed(5)+'</title></circle>';
@@ -55,5 +57,7 @@ get('plot').innerHTML=html;
 get('caption').textContent=(m===3?'Above zero, BP has lower loss. ':'Lower is better. ')+(kind==='bins'?'Each point averages 20 readings in a complete 5,000-step window. The last partial window is excluded.':kind==='held'?'Separate slice from token 90,000,000. The Mac runs were scored here only at the endpoint.':'Measurements every 250 steps plus the final step. Loss uses 4,096 validation targets. Gradient errors use fresh anchors since the previous report.');
 }
 get('results').innerHTML=Object.entries(D).filter(([k,d])=>d.held.length).map(([k,d])=>{let [g,a,r]=k.split(' / '),[s,x,y,gap]=d.held.at(-1);return '<tr>'+[g,s.toLocaleString('en-US'),a,r==='off'?'off':'on',x.toFixed(4),y.toFixed(4),fmt(gap)].map(n=>'<td>'+n+'</td>').join('')+'</tr>'}).join('');
-document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw()
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);
+window.addEventListener('resize',draw);
+draw()
 </script></html>
