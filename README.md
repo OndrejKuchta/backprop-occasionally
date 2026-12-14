@@ -1,14 +1,12 @@
 # Backprop, Occasionally.
 
-[Try it yourself](#try-it-yourself) · [Training code](core/README.md#running) · [Results](experiments/README.md) · [Hugging Face weights](#models)
+**[Read the paper](https://ondrejkuchta.github.io/backprop-occasionally/)** · [Download PDF](https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.pdf) · [Try it yourself](#try-it-yourself) · [Training code](core/README.md#running) · [Results](experiments/README.md) · [Hugging Face weights](#models)
 
 **Anticipated Feedback (AF) lets different parts of a large language model learn in parallel without waiting for full backpropagation on every step.** I can train a model too big for one gaming GPU by splitting it across several, even when they’re thousands of kilometers apart and connected over the internet.
 
 A small neural network called a decoder learns to predict the feedback each group of layers needs. Every ten steps, I run full backpropagation to teach all the decoders at once. I save those answers so the decoders can keep learning from them in between. That’s replay.
 
 ![The decoder combines its own layer output with the shared error signal. In a four-GPU split, three decoders receive the signal in parallel every step and exact feedback every tenth step.](docs/figures/feedback.svg)
-
-**[Read the paper](https://ondrejkuchta.github.io/backprop-occasionally/)** · [Download PDF](https://ondrejkuchta.github.io/backprop-occasionally/backprop-occasionally.pdf)
 
 ## Models
 
