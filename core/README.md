@@ -47,7 +47,7 @@ python core/tools/mkcfg.py net layout_124m overlay_af124m
 python core/tools/mkcfg.py net layout_3b
 ```
 
-These show the layer layout, initial projection setting and feedback schedule. They omit the per-stage addresses, data paths, GPU placement, run budget and restart changes. They are not complete launch recipes. The demo supplies its own settings. For the published schedules see [experiment notes](../experiments/README.md).
+These show the layer layout, initial projection setting and feedback schedule. They omit the per-stage addresses, data paths, GPU placement, run budget and restart changes. The [RunPod launcher](../deploy/README.md) fills these in. The demo supplies its own settings. For the published schedules see [experiment notes](../experiments/README.md).
 
 ### Checks
 
@@ -77,4 +77,4 @@ The reference scorer uses CPU FP32 and a context of 1,024. It scores 127,634 tar
 
 ## Source
 
-The portable trainer is based on research revision `2dacb40a`. It includes the [local learner](sol/solcore.py), [TCP stages](sol/solnet.py), [outer optimizer](sol/diloco_core.py), [checkpoint logic](sol/solckpt.py) and [training guards](sol/bguard.py). This release keeps manifests and telemetry local. Private cluster provisioning, uploads and remote steering are excluded. The code includes changes made after the full training runs.
+The portable trainer is based on research revision `2dacb40a`. It includes the [local learner](sol/solcore.py), [TCP stages](sol/solnet.py), [outer optimizer](sol/diloco_core.py), [checkpoint logic](sol/solckpt.py) and [training guards](sol/bguard.py). This release keeps manifests and telemetry local. The launcher handles provisioning and checkpoint retrieval. Automatic uploads and remote steering are excluded. The code includes changes made after the full training runs.

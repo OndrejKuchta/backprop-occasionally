@@ -10,7 +10,8 @@ def deep(a, b):
     return a
 def load(x):
     if x.strip().startswith('{'): return json.loads(x)
-    p = x if os.path.exists(x) else os.path.join(C, x if x.endswith('.json') else x + '.json'); return json.load(open(p))
+    p = x if os.path.exists(x) else os.path.join(C, x if x.endswith('.json') else x + '.json')
+    with open(p) as stream: return json.load(stream)
 def resolve(kind, items):
     c = load('defaults_' + kind)
     for x in items: deep(c, load(x))

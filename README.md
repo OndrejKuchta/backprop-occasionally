@@ -23,6 +23,7 @@ The demo runs on a CPU with generated text. Try adding `--anchor-every 40` or `-
 |---|---|
 | Understand the learning rule | [Single-file example](examples/AnticipatedFeedback.py) · [Walkthrough and FineWeb instructions](examples/README.md) |
 | Split the model across processes | [Network trainer](core/README.md#running) |
+| Train AF-124M or AF-3B on RunPod | [Full schedules and private cluster launcher](deploy/README.md) |
 | Check the results or redraw the figures | [Experiments and measurements](experiments/README.md) |
 | Score a checkpoint yourself | [Evaluation guide](core/README.md#evaluation) |
 
@@ -37,4 +38,8 @@ You can check the reported gaps without installing PyTorch. Run `python3 experim
 
 BPB means bits per byte on the FineWeb development split. Lower is better. Each row compares equal amounts of training text. The 3B runs used different hardware, replica counts and averaging schedules.
 
-The [portable trainer](core/README.md) runs locally and across GPUs. The [experiment notes](experiments/README.md) describe the original training runs. The included layouts are starting points for new runs. They don’t recreate the full cluster setup automatically.
+The [portable trainer](core/README.md) runs locally and across GPUs. The [experiment notes](experiments/README.md) describe the original training runs.
+
+## License
+
+The code is available under the [MIT License](LICENSE). The Transformer in [model.py](core/sol/model.py) adapts [Andrej Karpathy’s llama2.c](https://github.com/karpathy/llama2.c). Its [original MIT notice](LICENSE.llama2.c) is included. Check the separate terms for datasets and model weights.

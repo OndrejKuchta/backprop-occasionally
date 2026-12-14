@@ -11,7 +11,7 @@ Start with `python experiments/check_results.py`. It reads the published measure
 
 For prediction loss use [the evaluation weights and scorer](../core/README.md#evaluation). The large restart files include additional training state. The [download manifest](weights.json) only covers evaluation weights.
 
-Both AF runs used eight copies of the model on 32 RTX 4090s, measured feedback every ten steps and DiLoCo averaging every 50. The multiples count tokens per non-embedding parameter. The two settings below describe the recorded runs. The portable trainer is a later release and does not automate the original cluster deployment.
+Both AF runs used eight copies of the model on 32 RTX 4090s, measured feedback every ten steps and DiLoCo averaging every 50. The multiples count tokens per non-embedding parameter. The two settings below describe the recorded runs. The [launch recipes](../deploy/README.md) run these schedules on the released trainer.
 
 - **AF-124M** took 59,400 steps of 131,072 tokens. At the step-44,700 restart, radial projection was enabled on stage 2 only. The control used one B200. The [early timing snapshot](../docs/data/af124-timing.json) covers the first 2.33B tokens and includes interim projections.
 - **AF-3B** took 46,400 steps of 65,536 tokens. The trainer used FP32 for decoder backward. After a restart at step 25,600, radial projection was enabled at all three cuts. The backprop control used four B300s and averaged four replicas every 200 steps. Use the two `dev_bpb` rows for validation. The other rows are training loss in nats per token. [Peak allocation](../docs/data/af3b-memory.csv) and [cross-site timings](../docs/data/af3b-placement.csv) are separate measurements.

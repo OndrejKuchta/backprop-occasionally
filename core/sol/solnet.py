@@ -874,7 +874,8 @@ def _train(p, outp, cfg, cleanup):
                 del yp
                 if history_input is not None:
                     dd = C.history_feedback(m.layers[G[g][-1]], opt, history_input, dd)
-                if c.get('wperp'):
+                scheduled = (p in c.get('projection_stages', ()) and s > c['projection_after'])
+                if c.get('wperp') or scheduled:
                     dd = C.wperp_project(dd, outs[gi])
             if anchor_predictions is not None:
                 if subtract_prediction:

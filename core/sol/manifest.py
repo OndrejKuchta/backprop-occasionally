@@ -20,7 +20,8 @@ def known_keys(defaults=None):
     if _KNOWN[0] is None:
         ks = set(EXTRA_KEYS)
         for f in ('solcore.py', 'solnet.py', 'sol.py', 'solckpt.py', 'manifest.py'):
-            try: src = open(os.path.join(HERE, f)).read()
+            try:
+                with open(os.path.join(HERE, f)) as stream: src = stream.read()
             except OSError: continue
             for rx in _KEY_RES: ks.update(rx.findall(src))
         _KNOWN[0] = ks
@@ -50,7 +51,7 @@ def validate_network(cfg, DEF, DEF_NET):
                 'sbd_ent', 'pt_groups', 'pt_head', 'pt_lags', 'amin', 'amax', 'oja_lr',
                 'rlog', 'lw', 'fd', 'evals', 'split'}
     network_keys = set('''
-        W af_raw accept_timeout actckpt amp54 ancpu auth_file bwmb ckpt data54 dcos dcos_every
+        W projection_after projection_stages af_raw accept_timeout actckpt amp54 ancpu auth_file bwmb ckpt data54 dcos dcos_every
         diloco dtop elag fix fl free ft gnlog hosts inject log_every lport lr_damp mb
         memcap_gb memprof msave msgdir mstat nanguard netem nsteps outer_timeout pevery
         pffn pinasync ping_s pod_deadline rbcpu reseed resume_step sync tf32 tprof train
