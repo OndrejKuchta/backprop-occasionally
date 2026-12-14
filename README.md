@@ -5,7 +5,7 @@
 
 **Anticipated Feedback (AF) lets different parts of one large language model learn in parallel without waiting for full backpropagation on every step.** I can train a model too big for one gaming GPU by splitting it across several, even when they’re thousands of kilometers apart and connected over the internet.
 
-The last layer shares a signal about the prediction error. A small neural network called a decoder turns that signal into feedback for each earlier group of layers. Every ten steps, I run full backpropagation to teach all the decoders at once.
+Every step, the GPUs still pass data forward and the last layer sends everyone a signal about the prediction error. Each earlier group of layers has a small neural network called a decoder that turns that signal into local feedback. Every ten steps, I run full backpropagation to teach all the decoders at once.
 
 ![The decoder combines its own layer output with the shared error signal. In a four-GPU split, three decoders receive the signal in parallel every step and exact feedback every tenth step.](docs/figures/feedback.svg)
 
@@ -13,12 +13,22 @@ The last layer shares a signal about the prediction error. A small neural networ
 
 ## Models
 
-| Model | Training tokens | AF validation BPB | Backprop BPB | Hugging Face |
-|---|---:|---:|---:|---|
-| AF-124M | 7.79B | 1.20411 | 1.14575 | [100× weights](https://huggingface.co/xkucht04/backprop-occasionally/tree/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18/AF-124M/100x) |
-| AF-3B | 3.04B | 1.09142 | 0.98809 | [1× weights](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400) · [Training checkpoint](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/af/step-046400) |
+**There’s no free lunch.** With AF, I’m trading extra compute and a small gap in prediction quality for decentralization and potentially faster training.
 
-BPB means bits per byte on the FineWeb development split. Lower is better. Each row compares equal amounts of training text. The 3B runs used different hardware, replica counts and averaging schedules.
+| Model | AF-124M | AF-3B |
+|---|---:|---:|
+| Training tokens | 7.79B | 3.04B |
+| Extra compute per token (estimated) | +82% | +13% |
+| Prediction loss vs. backpropagation | +5.09% | +10.46% |
+| AF validation loss (BPB) | 1.20411 | 1.09142 |
+| Backpropagation validation loss (BPB) | 1.14575 | 0.98809 |
+| Hugging Face | [100× weights](https://huggingface.co/xkucht04/backprop-occasionally/tree/2fb88c71c10c229abdf2884c2b7c0e49ffa18a18/AF-124M/100x) | [1× weights](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/eval/af/step-046400) · [Training checkpoint](https://huggingface.co/xkucht04/AF-3B-research-checkpoints/tree/1854bcbdc34d897f470510873c666938147b1952/af/step-046400) |
+
+For each model, I compared validation loss at the same token count. BPB means bits per byte on the FineWeb development split. Lower is better.
+
+I split each copy of AF-3B across four RTX 4090s. **Peak memory was 19.09 GiB on the busiest card.** I trained eight copies in one data center. In a separate 150-step test, I split the model across Czechia, Romania, Iceland and the Netherlands.
+
+How fast was it? Counting each step once, I estimate the 32 RTX 4090s trained AF-3B at **2.63× the projected speed** of backpropagation on one B300. I measured four B300s and assumed linear scaling. Those four finished sooner overall, in 16.39 hours versus 25.83 for AF.
 
 ## Try it yourself
 
